@@ -1,0 +1,76 @@
+---
+import { Picture } from 'astro:assets';
+import Phone from './Phone.astro';
+import track from '../assets/screens/detail-track-changes.png';
+import merge from '../assets/screens/phone-mail-merge.png';
+
+const items = [
+  { k: 'doc', t: 'Spell check', d: 'Mistakes underlined as you type, and a Spelling pane to go through them.' },
+  { k: 'doc', t: 'Watermarks and columns', d: 'Draft or Confidential across every page, newspaper columns, a different first page.' },
+  { k: 'pdf', t: 'PDF to Word and Excel', d: 'Turn a PDF back into an editable document or a spreadsheet, on the phone.' },
+  { k: 'pdf', t: 'Compare two PDFs', d: 'See what changed between two versions of a contract, page by page.' },
+  { k: 'pdf', t: 'Crop, properties, bookmarks', d: 'Trim margins, edit title and author, add and edit bookmarks and sticky notes.' },
+  { k: 'img', t: 'Flat OpenDocument', d: '.fodt, .fods and .fodp files from LibreOffice open like any other.' },
+];
+---
+<section id="new" class="section" aria-labelledby="new-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="new-title" class="h-section rule">New in <span class="mark">2.0</span></h2>
+      <p class="lede">The biggest release yet: the office features people asked for most, and a calmer look built like good stationery.</p>
+    </div>
+
+    <div class="lead">
+      <figure class="detail">
+        <Picture src={track} alt="Voffice on a tablet: a Word document with a tracked insertion and deletion shown inline, and Accept all and Reject all buttons" formats={['avif']} fallbackFormat="webp" widths={[640, 1000, 1500]} sizes="(max-width: 900px) 92vw, 720px" loading="lazy" decoding="async" />
+      </figure>
+      <div class="lead-copy">
+        <h3 class="h-sub">Track changes and comments</h3>
+        <p>Record edits as you type, see them inline, and accept or reject them one by one or all at once. Comments stay in the .docx and .odt, so the other side sees them too.</p>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="merge">
+        <Phone src={merge} alt="The Voffice mail merge sheet: a people.csv data source, merge fields Name, City and Phone, and a record preview" sizes="(max-width: 900px) 56vw, 260px" />
+      </div>
+      <div class="merge-copy">
+        <h3 class="h-sub">Mail merge from a sheet</h3>
+        <p>One letter per row from a CSV, Excel or ODS list. Insert fields like <code>Name</code> and <code>City</code>, preview each record, then merge to separate files or one PDF.</p>
+        <ul role="list" class="ledger">
+          {items.map((it) => (
+            <li class={`k-${it.k}`}>
+              <span class="dot" aria-hidden="true"></span>
+              <div><h4>{it.t}</h4><p>{it.d}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lead { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .detail { border: 1px solid var(--hair); border-radius: var(--r-card); overflow: hidden; background: var(--sheet); }
+  .detail :global(img) { width: 100%; height: auto; }
+  .lead-copy, .merge-copy { display: grid; gap: 12px; align-content: start; }
+  .lead-copy p, .merge-copy > p { color: var(--ink-2); font-size: 15px; max-width: 48ch; }
+  code { font-size: 0.92em; padding: 1px 5px; border: 1px solid var(--hair); border-radius: var(--r-paper); background: var(--sheet); }
+
+  .pair { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: clamp(32px, 6vw, 96px); margin-top: clamp(56px, 8vw, 112px); align-items: start; }
+  .merge :global(.phone) { width: min(100%, 280px); margin-inline: auto; }
+
+  .ledger { margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; border-top: 1px solid var(--hair); }
+  .ledger li { display: grid; grid-template-columns: 8px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  .ledger .dot { margin-top: 8px; }
+  h4 { font-size: 15px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .ledger p { font-size: 13.5px; line-height: 1.55; color: var(--ink-3); }
+
+  @media (max-width: 900px) {
+    .lead, .pair { grid-template-columns: 1fr; }
+    .merge { order: 2; }
+    .merge :global(.phone) { width: 56%; }
+  }
+  @media (max-width: 600px) { .ledger { grid-template-columns: 1fr; } }
+</style>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Features from '../components/Features.astro';
+import WhatsNew from '../components/WhatsNew.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import { faqs } from '../data';
@@ -62,6 +63,7 @@ const jsonLd = [
 <Base jsonLd={jsonLd}>
   <Hero />
   <Features />
+  <WhatsNew />
   <Faq />
   <Cta />
 </Base>
