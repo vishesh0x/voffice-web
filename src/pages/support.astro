@@ -1,0 +1,57 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { CONTACT_EMAIL, GITHUB_URL, PLAY_URL } from '../consts';
+import { faqs } from '../data';
+---
+<Prose
+  title="Help & Support · Voffice"
+  description="Get help with Voffice: contact the developer, report a bug, request a feature, and find answers to common questions about the offline office app."
+  eyebrow="Support"
+>
+  <Fragment slot="heading">How can we <span class="serif">help?</span></Fragment>
+
+  <ul role="list" class="ways">
+    <li>
+      <h2>Email</h2>
+      <p>Questions, feedback or anything else. You’ll get a reply from the person who builds Voffice.</p>
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </li>
+    <li>
+      <h2>Report a bug</h2>
+      <p>Say what you did, what happened and your device. Attach the file if you can share it.</p>
+      <a href={`${GITHUB_URL}/issues/new`} rel="noopener">Open an issue on GitHub</a>
+    </li>
+    <li>
+      <h2>Rate the app</h2>
+      <p>A review on Google Play helps other people find a private office app.</p>
+      <a href={PLAY_URL} rel="noopener">Review on Google Play</a>
+    </li>
+  </ul>
+
+  <h2>A file doesn’t open or looks wrong</h2>
+  <p>Office formats are big, and some features are not supported yet. Please email the file (or a copy with private parts removed) to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Every file that fails becomes a test case, so it won’t break again.</p>
+
+  <h2>Where did my file go?</h2>
+  <p>Files you create are saved in <code>Documents/Voffice</code>, and exported page images in <code>Pictures/Voffice</code>. Open any file manager and look there. Search on Voffice’s Home screen also finds files by the text inside them.</p>
+
+  <h2>The scanner is missing</h2>
+  <p>On Chromebooks and in desktop mode the scanner is hidden by default. Turn on Settings → “Scanning on this computer”. On phones, allow the camera permission when asked.</p>
+
+  <h2>Common questions</h2>
+  {faqs.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
+</Prose>
+
+<style>
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 16px; }
+  .ways li { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
+  .ways h2 { margin: 0 !important; font-size: 18px !important; }
+  .ways p { font-size: 15px; line-height: 1.55 !important; flex: 1; }
+  .ways a { font-weight: 650; overflow-wrap: anywhere; }
+  h3 { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; margin: 24px 0 6px; }
+  @media (max-width: 760px) { .ways { grid-template-columns: 1fr; } }
+</style>

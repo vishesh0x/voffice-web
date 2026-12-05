@@ -1,0 +1,44 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { AUTHOR, CONTACT_EMAIL, GITHUB_URL } from '../consts';
+const updated = '3 December 2026';
+---
+<Prose
+  title="Terms of Use · Voffice"
+  description="The terms for using Voffice, a free and open-source office app for Android, licensed under Apache 2.0."
+  eyebrow="Terms of use"
+  updated={updated}
+>
+  <Fragment slot="heading">Plain terms for <span class="serif">a free app.</span></Fragment>
+
+  <div class="summary">
+    <p><strong>In short:</strong> Voffice is free and open source. Use it for personal or commercial work. Keep backups of important files, because the app is provided as is.</p>
+  </div>
+
+  <h2>Agreement</h2>
+  <p>These terms apply to the Voffice app for Android (<code>in.visheshraghuvanshi.voffice</code>) and this website, both made by {AUTHOR}. By installing or using Voffice you agree to them. If you don’t agree, please don’t use the app.</p>
+
+  <h2>Licence</h2>
+  <p>Voffice’s source code is released under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache License 2.0</a>. You may use, copy, modify and distribute it under that licence. The builds published on Google Play are free and have no ads or in-app purchases. Third-party components keep their own licences, listed in the <a href={GITHUB_URL} rel="noopener">source repository</a>.</p>
+
+  <h2>Your content</h2>
+  <p>You own everything you create, open or edit with Voffice. The app processes your files only on your device and never sends them to us or anyone else. You are responsible for having the right to open, edit and share the files you use with it.</p>
+
+  <h2>Acceptable use</h2>
+  <p>Don’t use Voffice to break the law or infringe other people’s rights, for example by forging signatures or documents or by removing protection from files you are not allowed to unlock.</p>
+
+  <h2>No warranty</h2>
+  <p>Voffice is provided “as is”, without warranties of any kind, express or implied, including fitness for a particular purpose. Office file formats are complex, and some files may not open, look or save exactly as in other software. Keep copies of important documents before editing them.</p>
+
+  <h2>Limitation of liability</h2>
+  <p>To the extent the law allows, {AUTHOR} is not liable for any loss of data, profits or other damages arising from the use of, or inability to use, Voffice, even if advised of the possibility of such damage.</p>
+
+  <h2>Trademarks</h2>
+  <p>Microsoft Word, Excel and PowerPoint, Google Play and Android, and LibreOffice are trademarks of their respective owners. Voffice is not affiliated with or endorsed by them; their names are used only to describe file compatibility.</p>
+
+  <h2>Changes</h2>
+  <p>These terms may be updated. The current version is always on this page with its date. Continuing to use Voffice after a change means you accept the updated terms.</p>
+
+  <h2>Contact</h2>
+  <p>Questions? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+</Prose>

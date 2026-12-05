@@ -1,19 +1,15 @@
 ---
-import Base from '../layouts/Base.astro';
+import Prose from '../layouts/Prose.astro';
 import { AUTHOR, CONTACT_EMAIL, GITHUB_URL } from '../consts';
 const updated = '3 December 2026';
 ---
-<Base
+<Prose
   title="Privacy Policy · Voffice"
   description="Voffice collects no data. It has no internet permission, no ads, no analytics and no account. The camera is used only for on-device scanning."
+  eyebrow="Privacy policy"
+  updated={updated}
 >
-  <article class="container doc">
-    <header>
-      <p class="eyebrow">Privacy policy</p>
-      <h1 class="h-section">Voffice collects <span class="serif">nothing.</span></h1>
-      <p class="muted">Last updated {updated}</p>
-    </header>
-
+  <Fragment slot="heading">Voffice collects <span class="serif">nothing.</span></Fragment>
     <div class="summary">
       <p><strong>In short:</strong> Voffice has no internet permission, so it cannot send anything anywhere. There are no ads, no analytics, no crash reporting, no accounts and no servers. Your files stay on your device.</p>
     </div>
@@ -26,6 +22,9 @@ const updated = '3 December 2026';
 
     <h2>Your files</h2>
     <p>Documents, spreadsheets, presentations, PDFs and images you open or create are read and written only on your device. Files you create are saved in <code>Documents/Voffice</code> (and exported page images in <code>Pictures/Voffice</code>) through Android’s MediaStore. Files you open are provided by you through the system file picker. Voffice does not request a storage permission and cannot browse your storage on its own.</p>
+
+    <h2>Deleting your data</h2>
+    <p>Because nothing is sent to us, there is no account or server copy to delete. To remove everything, delete the files in <code>Documents/Voffice</code> and <code>Pictures/Voffice</code> with any file manager, and uninstall the app to clear its settings and recent-files list.</p>
 
     <h2>Camera</h2>
     <p>Voffice asks for the camera permission only to scan documents. Camera frames are processed on your device for edge detection, cropping, filters and text recognition, and are saved only when you choose to save a scan. Nothing is uploaded. You can use every other feature without granting this permission.</p>
@@ -47,16 +46,4 @@ const updated = '3 December 2026';
 
     <h2>Contact</h2>
     <p>Questions about privacy? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or open an issue on <a href={`${GITHUB_URL}/issues`} rel="noopener">GitHub</a>.</p>
-  </article>
-</Base>
-
-<style>
-  .doc { max-width: calc(760px + var(--gutter) * 2); padding-block: clamp(48px, 8vw, 96px) clamp(80px, 10vw, 128px); }
-  header { display: grid; gap: 16px; margin-bottom: 40px; }
-  .summary { padding: 22px 24px; border-radius: 20px; background: var(--violet-wash); margin-bottom: 16px; }
-  .summary p { color: var(--ink); }
-  h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 40px 0 10px; }
-  p { color: var(--ink-2); line-height: 1.7; }
-  a { color: var(--violet-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  code { font-family: var(--font-mono); font-size: 0.88em; padding: 2px 6px; border-radius: 6px; background: var(--paper-2); }
-</style>
+</Prose>

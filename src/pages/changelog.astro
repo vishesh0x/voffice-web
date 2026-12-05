@@ -1,0 +1,48 @@
+---
+import Prose from '../layouts/Prose.astro';
+import PlayBadge from '../components/PlayBadge.astro';
+const releases = [
+  {
+    v: '1.1.1',
+    notes: [
+      'Documents: fonts, sizes, colours, highlight, strikethrough, super/subscript, links, indent, spacing, page breaks, contents, page setup, word count',
+      'Slides: new slides from layouts, text boxes, line formatting, backgrounds, notes, drawing order, move/resize on the slide, undo/redo, transitions in the show',
+      'Sheets: select columns, rows and ranges; underline and text colour; rename, duplicate and delete sheets; find & replace',
+      'New icon, smoother animations, .doc in Recents',
+    ],
+  },
+  {
+    v: '1.1.0',
+    notes: [
+      'New home screen: one scrolling page with quick actions',
+      'Floating navigation bar redesigned',
+      'Better layouts for landscape phones, tablets and foldables',
+      'Smaller downloads (only the ABIs you need)',
+    ],
+  },
+];
+---
+<Prose
+  title="What’s New · Voffice Changelog"
+  description="Release notes for Voffice, the private offline office suite for Android: new document, spreadsheet, slide and PDF features in each version."
+  eyebrow="Changelog"
+>
+  <Fragment slot="heading">What’s <span class="serif">new.</span></Fragment>
+
+  <ol role="list" class="releases">
+    {releases.map((r, i) => (
+      <li>
+        <h2>Version {r.v} {i === 0 && <span class="kind k-sheet">Latest</span>}</h2>
+        <ul>{r.notes.map((n) => <li>{n}</li>)}</ul>
+      </li>
+    ))}
+  </ol>
+  <div class="get"><PlayBadge /></div>
+</Prose>
+
+<style>
+  .releases { margin: 0; display: grid; gap: 8px; }
+  .releases > li { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .releases h2 { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+  .get { margin-top: 40px; }
+</style>
