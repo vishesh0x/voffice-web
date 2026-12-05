@@ -1,0 +1,245 @@
+---
+import Phone from './Phone.astro';
+import Icon from './Icon.astro';
+import { pdfTools } from '../data';
+import pDoc from '../assets/screens/phone-formatting.png';
+import pDoc2 from '../assets/screens/phone-document.png';
+import pSheet from '../assets/screens/phone-sheet.png';
+import pCharts from '../assets/screens/phone-charts.png';
+import pSlides from '../assets/screens/phone-slides.png';
+import pTemplates from '../assets/screens/phone-templates.png';
+import pPdf from '../assets/screens/phone-pdf-tools.png';
+
+const tabs = [
+  {
+    id: 'docs', label: 'Documents', short: 'Docs', k: 'doc', icon: 'doc',
+    title: 'Write like you’re at a desk.',
+    body: 'A real rich-text editor for Word and OpenDocument files, with the formatting you’d expect from a desktop and none of the clutter.',
+    points: [
+      'Fonts, sizes, colours, highlight, super- and subscript',
+      'Headings, lists, tables, pictures, links and a table of contents',
+      'Headers, footers, footnotes, comments and tracked changes',
+      'Page setup, word count, find & replace, outline, export to PDF',
+    ],
+    shots: [
+      { src: pDoc, alt: 'Formatting toolbar in the Voffice document editor with fonts, text colour and highlight' },
+      { src: pDoc2, alt: 'A .docx report open in Voffice with headings, lists and a table' },
+    ],
+  },
+  {
+    id: 'sheets', label: 'Spreadsheets', short: 'Sheets', k: 'sheet', icon: 'sheet',
+    title: 'Real formulas. Real charts.',
+    body: 'A fast grid with a formula bar and about 80 functions, from SUM to lookups, conditional sums, text, dates and statistics.',
+    points: [
+      'Formula bar, references between sheets and a date format',
+      'Sort, filter, merge cells and freeze rows or columns',
+      'Column, bar, line, area, pie and doughnut charts',
+      'Charts save into Excel and LibreOffice files',
+    ],
+    shots: [
+      { src: pSheet, alt: 'sales.xlsx in the Voffice spreadsheet editor with a formula bar and formatting toolbar' },
+      { src: pCharts, alt: 'Column, line, pie and bar charts built from spreadsheet data in Voffice' },
+    ],
+  },
+  {
+    id: 'slides', label: 'Presentations', short: 'Slides', k: 'slide', icon: 'slide',
+    title: 'Build it, then present it.',
+    body: 'Edit PowerPoint and Impress decks on the slide itself, then present full screen with notes and a timer.',
+    points: [
+      'New slides from layouts; text boxes, pictures and shapes you drag and resize',
+      'Backgrounds, speaker notes and slide transitions',
+      'Presenter view with the next slide, notes and a timer',
+      'Build a deck from an outline or a template, export to PDF',
+    ],
+    shots: [
+      { src: pSlides, alt: 'launch.pptx in Voffice showing a slide list with text, pictures, shapes and a chart' },
+      { src: pTemplates, alt: 'The Voffice template gallery with résumé, letter and meeting notes templates' },
+    ],
+  },
+  {
+    id: 'pdf', label: 'PDF tools', short: 'PDF', k: 'pdf', icon: 'pdf',
+    title: 'Every PDF tool, in your pocket.',
+    body: 'Read, sign and rework PDFs without uploading them to a website. Password-protected files open too.',
+    points: [] as string[],
+    shots: [{ src: pPdf, alt: 'The Voffice tools screen: scan to PDF, organize, merge, split, extract, delete and rotate pages' }],
+  },
+] as const;
+---
+<section id="features" class="section features" aria-labelledby="features-title">
+  <div class="container">
+    <header class="section-head center">
+      <p class="eyebrow reveal">Four apps in one</p>
+      <h2 id="features-title" class="h-section reveal" style="--i:1">
+        Everything you open at work. <span class="serif">Nothing you don’t need.</span>
+      </h2>
+    </header>
+
+    <div class="tabs reveal" style="--i:2" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Voffice editors">
+        <span class="indicator" aria-hidden="true" data-indicator></span>
+        {tabs.map((t, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${t.id}`}
+            aria-controls={`panel-${t.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class={`k-${t.k}`}
+          >
+            <Icon name={t.icon} size={18} />
+            <span class="full">{t.label}</span><span class="short" aria-hidden="true">{t.short}</span>
+          </button>
+        ))}
+      </div>
+
+      {tabs.map((t, i) => (
+        <div
+          class={`panel k-${t.k}`}
+          role="tabpanel"
+          id={`panel-${t.id}`}
+          aria-labelledby={`tab-${t.id}`}
+          data-active={i === 0 ? 'true' : 'false'}
+          tabindex="0"
+        >
+          <div class="copy">
+            <span class="badge"><Icon name={t.icon} size={22} /></span>
+            <h3>{t.title}</h3>
+            <p class="lede">{t.body}</p>
+            {t.points.length > 0 && (
+              <ul role="list" class="points">
+                {t.points.map((p) => <li><Icon name="check" size={18} /><span>{p}</span></li>)}
+              </ul>
+            )}
+            {t.id === 'pdf' && (
+              <ul role="list" class="tools">
+                {pdfTools.map((tool) => <li>{tool}</li>)}
+              </ul>
+            )}
+          </div>
+          <div class:list={['shots', t.shots.length === 1 && 'single']}>
+            {t.shots.map((s, j) => (
+              <Phone src={s.src} alt={s.alt} class={j === 0 ? 's1' : 's2'} sizes="(max-width: 900px) 50vw, 300px" />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tabs { display: grid; gap: clamp(32px, 5vw, 56px); }
+  .tablist {
+    position: relative; display: inline-flex; justify-self: center; gap: 2px; padding: 5px;
+    border-radius: 999px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line);
+    max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  }
+  .tablist::-webkit-scrollbar { display: none; }
+  .indicator {
+    position: absolute; top: 5px; left: 0; height: calc(100% - 10px); width: var(--w, 0);
+    transform: translateX(var(--x, 0)); border-radius: 999px;
+    background: var(--card); box-shadow: var(--shadow-md);
+    transition: transform 380ms var(--ease-out), width 380ms var(--ease-out);
+  }
+  .indicator.no-anim { transition: none; }
+  [role='tab'] {
+    position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px;
+    height: 44px; padding-inline: 18px; border: 0; border-radius: 999px; background: transparent;
+    font-size: 15px; font-weight: 620; color: var(--ink-3); cursor: pointer; white-space: nowrap;
+    transition: color 200ms ease, transform 160ms var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  [role='tab']:active { transform: scale(0.97); }
+  [role='tab'] :global(svg) { transition: color 200ms ease; }
+  [role='tab'][aria-selected='true'] { color: var(--ink); }
+  [role='tab'][aria-selected='true'] :global(svg) { color: var(--c); }
+  @media (hover: hover) and (pointer: fine) { [role='tab']:hover { color: var(--ink); } }
+  :global(html:not(.js)) .indicator { display: none; }
+  [role='tab'] .short { display: none; }
+
+  .panel {
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 96px);
+    padding: clamp(28px, 5vw, 64px); border-radius: clamp(28px, 4vw, 44px);
+    background: linear-gradient(180deg, var(--w), color-mix(in oklab, var(--w) 35%, var(--paper)));
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+  }
+  .panel:focus-visible { outline-offset: 6px; border-radius: 44px; }
+  :global(.js) .panel[data-active='false'] { display: none; }
+  :global(.js) .panel[data-active='true'] { animation: panel-in 420ms var(--ease-out); }
+  @keyframes panel-in { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
+  :global(html:not(.js)) .panel + .panel { margin-top: 24px; }
+
+  .badge { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--card); color: var(--c); box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+  h3 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 740; margin-bottom: 16px; text-wrap: balance; }
+  .points { display: grid; gap: 12px; margin: 28px 0 0; }
+  .points li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; color: var(--ink-2); line-height: 1.45; }
+  .points :global(svg) { color: var(--c); margin-top: 1px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; }
+  .tools li {
+    padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    background: var(--card); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .shots { position: relative; height: clamp(440px, 46vw, 600px); }
+  .shots :global(.phone) { position: absolute; width: clamp(200px, 21vw, 270px); }
+  .shots :global(.s1) { left: 4%; top: 0; z-index: 2; }
+  .shots :global(.s2) { right: 2%; top: 14%; transform: rotate(5deg); }
+  .shots.single :global(.s1) { left: 50%; transform: translateX(-50%); }
+
+  @media (max-width: 900px) {
+    .panel { grid-template-columns: 1fr; }
+    .shots { height: auto; aspect-ratio: 1 / 1.05; max-width: 460px; width: 100%; margin-inline: auto; margin-bottom: -18%; }
+    .shots :global(.phone) { width: 50%; }
+    .shots.single :global(.s1) { width: 54%; }
+    .tablist { justify-self: stretch; }
+    [role='tab'] { flex: 1 0 auto; justify-content: center; padding-inline: 14px; }
+  }
+  @media (max-width: 560px) {
+    [role='tab'] .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    [role='tab'] .short { display: inline; }
+    [role='tab'] :global(svg) { display: none; }
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+    const ind = root.querySelector<HTMLElement>('[data-indicator]')!;
+    const list = root.querySelector<HTMLElement>('[role="tablist"]')!;
+
+    const place = (tab: HTMLElement, animate = true) => {
+      ind.classList.toggle('no-anim', !animate);
+      ind.style.setProperty('--x', `${tab.offsetLeft}px`);
+      ind.style.setProperty('--w', `${tab.offsetWidth}px`);
+    };
+
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].dataset.active = String(on);
+      });
+      place(tabs[i]);
+      if (focus) tabs[i].focus();
+      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const map: Record<string, number> = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 };
+        if (e.key in map) { e.preventDefault(); select(map[e.key], true); }
+      });
+    });
+
+    const current = () => tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0];
+    requestAnimationFrame(() => place(current(), false));
+    new ResizeObserver(() => place(current(), false)).observe(list);
+    document.fonts?.ready.then(() => place(current(), false));
+  }
+</script>

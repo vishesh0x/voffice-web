@@ -1,0 +1,188 @@
+---
+import Icon from './Icon.astro';
+const templates = ['Résumé', 'Letter', 'Report', 'Meeting notes', 'Proposal', 'Budget', 'Invoice', 'Task tracker', 'Grade book', 'Pitch deck', 'Lesson', 'Event'];
+const modes = [
+  { name: 'As printed', bg: '#ffffff', fg: '#1d1b26' },
+  { name: 'Sepia', bg: '#f4ead5', fg: '#5b4636' },
+  { name: 'Dim', bg: '#3a3946', fg: '#d9d7e4' },
+  { name: 'Invert', bg: '#121117', fg: '#f1eff7' },
+];
+---
+<section class="section details" aria-labelledby="details-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow reveal">The details</p>
+      <h2 id="details-title" class="h-section reveal" style="--i:1">Small things that add up to <span class="serif">a better day.</span></h2>
+    </header>
+
+    <div class="bento">
+      <article class="card scan reveal">
+        <div class="text">
+          <span class="ic"><Icon name="scan" /></span>
+          <h3 class="h-card">Scan paper into searchable PDFs</h3>
+          <p>Live edge detection captures the page for you. Voffice straightens it, cleans it up and reads the text on-device, so you can search your scans later.</p>
+          <ul role="list" class="tags">
+            <li>Auto-capture</li><li>Perspective fix</li><li>Magic colour</li><li>Clean paper</li><li>Black &amp; white</li><li>Multi-page</li><li>A4 or fit to image</li>
+          </ul>
+        </div>
+        <div class="scanart" aria-hidden="true">
+          <div class="paper">
+            <span class="ln w1"></span><span class="ln w2"></span><span class="ln w3"></span><span class="ln w2"></span><span class="ln w4"></span>
+            <span class="ln w1"></span><span class="ln w3"></span>
+          </div>
+          <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+          <span class="beam"></span>
+          <span class="ocr">Text recognised · हिन्दी · 中文 · 日本語 · 한국어</span>
+        </div>
+      </article>
+
+      <article class="card search reveal" style="--i:1">
+        <span class="ic"><Icon name="search" /></span>
+        <h3 class="h-card">Search inside every file</h3>
+        <p>Search on Home matches file names and the words inside documents, sheets, slides and PDFs, and shows the line that matched.</p>
+        <div class="mock" aria-hidden="true">
+          <div class="bar"><Icon name="search" size={16} /><span class="typed">invoice</span></div>
+          <div class="hit"><span class="kind k-pdf">PDF</span><span>…please pay <mark>invoice</mark> #2041 by Friday…</span></div>
+          <div class="hit"><span class="kind k-sheet">XLSX</span><span><mark>Invoice</mark> total · ₹48,200</span></div>
+        </div>
+      </article>
+
+      <article class="card modes reveal">
+        <span class="ic"><Icon name="eye" /></span>
+        <h3 class="h-card">Read your way</h3>
+        <p>As printed, sepia, dim or inverted with colours kept. Your choice, per document, never switched on behind your back.</p>
+        <ul role="list" class="swatches">
+          {modes.map((m) => (
+            <li style={`--bg:${m.bg};--fg:${m.fg}`}><span class="page" aria-hidden="true"><i></i><i></i><i></i></span>{m.name}</li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card tpl reveal" style="--i:1">
+        <span class="ic"><Icon name="template" /></span>
+        <h3 class="h-card">Start from a template</h3>
+        <p>Ready-made documents, spreadsheets and decks, so the blank page is optional.</p>
+        <ul role="list" class="tags">{templates.map((t) => <li>{t}</li>)}</ul>
+      </article>
+
+      <article class="card lang reveal" style="--i:2">
+        <span class="ic"><Icon name="language" /></span>
+        <h3 class="h-card">English and हिन्दी</h3>
+        <p>The whole app is translated into Hindi. Pick the language in Settings on Android 13 and later.</p>
+        <p class="glyph" aria-hidden="true">अ<span>A</span></p>
+      </article>
+
+      <article class="card files reveal">
+        <span class="ic"><Icon name="folder" /></span>
+        <h3 class="h-card">Your files stay where you can find them</h3>
+        <p>Everything you create lands in <code>Documents/Voffice</code>, visible in any file manager, without a storage permission. Share, print or open any file in its own window.</p>
+        <div class="path" aria-hidden="true">
+          <span>Internal storage</span><Icon name="arrow" size={14} /><span>Documents</span><Icon name="arrow" size={14} /><span class="here">Voffice</span>
+        </div>
+      </article>
+
+      <article class="card print reveal" style="--i:1">
+        <span class="ic"><Icon name="print" /></span>
+        <h3 class="h-card">Print anything</h3>
+        <p>Documents, sheets, slides and PDFs go straight to Android’s print dialog, including Save as PDF.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px;
+    padding: 28px; border-radius: var(--radius);
+    background: var(--card); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);
+  }
+  .card p { color: var(--ink-2); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+  .ic { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--violet-wash); color: var(--violet-deep); margin-bottom: 8px; }
+  code { font-family: var(--font-mono); font-size: 0.9em; padding: 2px 6px; border-radius: 6px; background: var(--paper-2); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  .tags li { padding: 5px 10px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink-2); background: var(--paper-2); }
+
+  /* Scanner */
+  .scan { grid-column: span 2; display: grid; grid-template-columns: 1fr 0.9fr; gap: 28px; align-items: center; }
+  .scan .text { display: flex; flex-direction: column; gap: 10px; }
+  .scanart { position: relative; aspect-ratio: 4 / 4.2; border-radius: 22px; background: linear-gradient(160deg, #2b2737, #17151f); overflow: hidden; }
+  .paper {
+    position: absolute; inset: 16% 18%; border-radius: 4px; background: #fff; padding: 12% 10%;
+    display: flex; flex-direction: column; gap: 7%;
+    transform: perspective(600px) rotateX(14deg) rotateZ(-6deg) skewX(4deg);
+    box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.6);
+    transition: transform 1100ms var(--ease-in-out) 200ms;
+  }
+  .ln { display: block; height: 5px; border-radius: 3px; background: #d9d6e4; }
+  .w1 { width: 90%; } .w2 { width: 70%; } .w3 { width: 82%; } .w4 { width: 46%; }
+  .c { position: absolute; width: 22px; height: 22px; border: 3px solid var(--amber); transition: inset 1100ms var(--ease-in-out) 200ms, transform 1100ms var(--ease-in-out) 200ms; }
+  .tl { top: 15%; left: 19%; border-right: 0; border-bottom: 0; border-radius: 6px 0 0 0; transform: translate(-4px, 10px); }
+  .tr { top: 13%; right: 15%; border-left: 0; border-bottom: 0; border-radius: 0 6px 0 0; transform: translate(-6px, 8px); }
+  .bl { bottom: 13%; left: 17%; border-right: 0; border-top: 0; border-radius: 0 0 0 6px; transform: translate(10px, -4px); }
+  .br { bottom: 17%; right: 19%; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; transform: translate(4px, -2px); }
+  .beam {
+    position: absolute; left: 14%; right: 14%; top: 14%; height: 2px; border-radius: 2px; opacity: 0;
+    background: linear-gradient(90deg, transparent, var(--amber), transparent);
+    box-shadow: 0 0 18px 4px rgb(255 162 77 / 0.5);
+  }
+  .ocr {
+    position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 12px;
+    background: rgb(255 255 255 / 0.1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    color: #fff; font-size: 12.5px; font-weight: 600; text-align: center;
+    opacity: 0; transform: translateY(6px); transition: opacity 500ms ease 1500ms, transform 600ms var(--ease-out) 1500ms;
+  }
+  .scan.in .paper { transform: none; }
+  .scan.in .c { transform: none; }
+  .scan.in .tl { top: 14%; left: 16%; } .scan.in .tr { top: 14%; right: 16%; }
+  .scan.in .bl { bottom: 14%; left: 16%; } .scan.in .br { bottom: 14%; right: 16%; }
+  .scan.in .beam { animation: beam 1400ms var(--ease-in-out) 1300ms 1 both; }
+  .scan.in .ocr { opacity: 1; transform: none; }
+  @keyframes beam { 0% { top: 14%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 86%; opacity: 0; } }
+  :global(html:not(.js)) .paper, :global(html:not(.js)) .c { transform: none; }
+  :global(html:not(.js)) .ocr { opacity: 1; transform: none; }
+
+  /* Search */
+  .mock { margin-top: auto; padding-top: 14px; display: grid; gap: 8px; }
+  .bar { display: flex; align-items: center; gap: 8px; height: 42px; padding-inline: 14px; border-radius: 999px; background: var(--paper-2); color: var(--ink-3); font-size: 14px; }
+  .typed { color: var(--ink); font-weight: 600; position: relative; }
+  .typed::after { content: ''; position: absolute; right: -4px; top: 2px; bottom: 2px; width: 1.5px; background: var(--violet); animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .hit { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; color: var(--ink-2); min-width: 0; }
+  .hit > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hit .kind { height: 22px; font-size: 11px; padding-inline: 7px; border-radius: 6px; flex: none; }
+  mark { background: color-mix(in oklab, var(--amber) 45%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+  /* Reading modes */
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: auto 0 0; padding-top: 14px; }
+  .swatches li { display: grid; gap: 8px; justify-items: center; font-size: 12px; font-weight: 600; color: var(--ink-3); text-align: center; }
+  .page { display: flex; flex-direction: column; gap: 5px; width: 100%; aspect-ratio: 3 / 4; padding: 22% 16%; border-radius: 8px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
+  .page i { display: block; height: 3px; border-radius: 2px; background: var(--fg); opacity: 0.55; }
+  .page i:nth-child(2) { width: 70%; } .page i:nth-child(3) { width: 85%; }
+
+  /* Language */
+  .card .glyph { margin-top: auto !important; display: flex; align-items: baseline; gap: 10px; font-size: 76px; line-height: 1; font-weight: 760; letter-spacing: -0.04em; color: var(--ink) !important; }
+  .card .glyph span { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--violet); }
+
+  /* Files */
+  .files { grid-column: span 2; }
+  .path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; font-size: 14px; font-weight: 600; color: var(--ink-3); }
+  .path span { padding: 7px 12px; border-radius: 10px; background: var(--paper-2); }
+  .path .here { background: var(--violet-wash); color: var(--violet-deep); }
+
+  @media (max-width: 960px) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .scan, .files { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .bento { grid-template-columns: 1fr; }
+    .scan { grid-template-columns: 1fr; }
+    .card { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .paper, .c { transition: none; }
+    .scan.in .beam { animation: none; }
+    .typed::after { animation: none; }
+  }
+</style>

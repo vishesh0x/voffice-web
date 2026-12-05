@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found · Voffice" description="This page does not exist." noindex>
+  <section class="container nf">
+    <p class="eyebrow">404</p>
+    <h1 class="h-section">This page went <span class="serif">offline.</span></h1>
+    <p class="lede">Unlike your files in Voffice, it isn’t anywhere. Head back home.</p>
+    <a class="btn btn-ghost" href="/">Back to Voffice</a>
+  </section>
+</Base>
+<style>
+  .nf { display: grid; justify-items: start; gap: 20px; padding-block: clamp(96px, 16vw, 200px); }
+</style>

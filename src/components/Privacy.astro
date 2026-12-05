@@ -1,0 +1,95 @@
+---
+import Icon from './Icon.astro';
+import { GITHUB_URL } from '../consts';
+const points = [
+  { icon: 'wifiOff', t: 'No internet permission', d: 'Android itself blocks Voffice from the network. It can’t upload, sync, phone home or show an ad.' },
+  { icon: 'camera', t: 'Camera, only for scanning', d: 'The one permission Voffice asks for, used on-device when you scan. Text recognition runs offline too.' },
+  { icon: 'folder', t: 'No storage permission', d: 'Files are saved through Android’s MediaStore and opened with the system picker, one file at a time, by you.' },
+  { icon: 'code', t: 'Open source', d: 'Apache 2.0 licensed. Read the code, build it yourself, check every claim on this page.' },
+] as const;
+---
+<section id="privacy" class="section privacy" aria-labelledby="privacy-title">
+  <div class="container grid">
+    <div class="copy">
+      <p class="eyebrow reveal">Privacy</p>
+      <h2 id="privacy-title" class="h-section reveal" style="--i:1">Private by design, <span class="serif">not by promise.</span></h2>
+      <p class="lede reveal" style="--i:2">
+        Most apps ask you to trust their privacy policy. Voffice removes the internet permission from its own manifest, so there is
+        nothing to trust. Your contracts, payslips and medical reports stay on your phone because they have nowhere else to go.
+      </p>
+      <ul role="list" class="points">
+        {points.map((p, i) => (
+          <li class="reveal" style={`--i:${i}`}>
+            <span class="ic"><Icon name={p.icon} size={20} /></span>
+            <div><h3>{p.t}</h3><p>{p.d}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <figure class="code reveal" style="--i:2">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>AndroidManifest.xml</span></div>
+      <pre><code><span class="c">&lt;!-- Fully offline: the only permission is the camera,
+     used by the scanner. --&gt;</span>
+<span class="t">&lt;uses-permission</span>
+  <span class="a">android:name</span>=<span class="s">"android.permission.CAMERA"</span> <span class="t">/&gt;</span>
+
+<span class="c">&lt;!-- Guarantee that no library can sneak the network
+     permission into the merged manifest. --&gt;</span>
+<span class="hl"><span class="t">&lt;uses-permission</span>
+  <span class="a">android:name</span>=<span class="s">"android.permission.INTERNET"</span>
+  <span class="a">tools:node</span>=<span class="strike">"remove"</span> <span class="t">/&gt;</span></span></code></pre>
+      <figcaption>
+        <span>From the app’s real manifest.</span>
+        <a href={`${GITHUB_URL}/blob/master/app/src/main/AndroidManifest.xml`} rel="noopener">See it on GitHub <Icon name="arrow" size={14} /></a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .privacy {
+    --paper: #0d0c14; --card: #17161f; --ink: #f3f1fb; --ink-2: #b8b4cc; --ink-3: #8a86a0;
+    --line: rgb(255 255 255 / 0.09); --violet-deep: #a59bff;
+    background:
+      radial-gradient(60% 50% at 85% 20%, rgb(91 76 240 / 0.28), transparent 70%),
+      radial-gradient(40% 40% at 10% 90%, rgb(255 162 77 / 0.1), transparent 70%),
+      #0d0c14;
+    color: var(--ink);
+    color-scheme: dark;
+    border-radius: clamp(28px, 4vw, 48px);
+    margin-inline: clamp(8px, 1.4vw, 20px);
+  }
+  .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .copy { display: grid; gap: 22px; }
+  .points { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; margin: 24px 0 0; }
+  .points li { display: grid; gap: 14px; }
+  .ic { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgb(255 255 255 / 0.06); color: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  h3 { font-size: 17px; font-weight: 680; letter-spacing: -0.015em; margin-bottom: 4px; }
+  .points p { color: var(--ink-3); font-size: 15px; line-height: 1.55; }
+
+  .code { border-radius: 22px; background: #121119; box-shadow: inset 0 0 0 1px var(--line), 0 30px 80px -20px rgb(0 0 0 / 0.7); overflow: hidden; }
+  .chrome { display: flex; align-items: center; gap: 7px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .chrome i { width: 11px; height: 11px; border-radius: 50%; background: rgb(255 255 255 / 0.14); }
+  .chrome span { margin-left: 10px; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-3); }
+  pre { margin: 0; padding: 24px 22px; overflow-x: auto; font-family: var(--font-mono); font-size: clamp(12px, 1.25vw, 14.5px); line-height: 1.75; color: #d7d4e6; }
+  .c { color: #6f6b86; }
+  .t { color: #ff9a8a; }
+  .a { color: #a8b8ff; }
+  .s { color: #9ce7b5; }
+  .hl { display: block; margin-inline: -22px; padding-inline: 19px 22px; border-left: 3px solid var(--amber, #ffa24d); background: rgb(255 162 77 / 0.09); }
+  pre code { display: block; min-width: max-content; }
+  .strike { color: #ffc27a; font-weight: 700; }
+  figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 22px 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+  figcaption a { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-weight: 600; }
+  figcaption a :global(svg) { transition: transform 200ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { figcaption a:hover :global(svg) { transform: translateX(3px); } }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .points { grid-template-columns: 1fr; }
+    .privacy { margin-inline: 0; border-radius: 28px; }
+  }
+</style>

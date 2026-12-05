@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { AUTHOR, GITHUB_URL } from '../consts';
+const updated = '3 December 2026';
+---
+<Base
+  title="Privacy Policy · Voffice"
+  description="Voffice collects no data. It has no internet permission, no ads, no analytics and no account. The camera is used only for on-device scanning."
+>
+  <article class="container doc">
+    <header>
+      <p class="eyebrow">Privacy policy</p>
+      <h1 class="h-section">Voffice collects <span class="serif">nothing.</span></h1>
+      <p class="muted">Last updated {updated}</p>
+    </header>
+
+    <div class="summary">
+      <p><strong>In short:</strong> Voffice has no internet permission, so it cannot send anything anywhere. There are no ads, no analytics, no crash reporting, no accounts and no servers. Your files stay on your device.</p>
+    </div>
+
+    <h2>Who we are</h2>
+    <p>Voffice (package <code>in.visheshraghuvanshi.voffice</code>) is an open-source office app for Android made by {AUTHOR}. This policy covers the Voffice app and this website.</p>
+
+    <h2>Data the app collects</h2>
+    <p>None. Voffice does not collect, store on a server, share or sell any personal or usage data. The app’s manifest removes Android’s <code>INTERNET</code> permission, which means the operating system does not allow the app to open network connections at all.</p>
+
+    <h2>Your files</h2>
+    <p>Documents, spreadsheets, presentations, PDFs and images you open or create are read and written only on your device. Files you create are saved in <code>Documents/Voffice</code> (and exported page images in <code>Pictures/Voffice</code>) through Android’s MediaStore. Files you open are provided by you through the system file picker. Voffice does not request a storage permission and cannot browse your storage on its own.</p>
+
+    <h2>Camera</h2>
+    <p>Voffice asks for the camera permission only to scan documents. Camera frames are processed on your device for edge detection, cropping, filters and text recognition, and are saved only when you choose to save a scan. Nothing is uploaded. You can use every other feature without granting this permission.</p>
+
+    <h2>Text recognition</h2>
+    <p>The Google Play version uses on-device text recognition models bundled in the app. Recognition runs locally and the app has no network access to send images or text anywhere. The F-Droid version contains no proprietary components.</p>
+
+    <h2>Third parties</h2>
+    <p>The app contains no advertising, analytics or tracking SDKs. If you share a file from Voffice to another app, that app’s privacy policy applies to what you share. Google Play may collect data about installs under Google’s own privacy policy.</p>
+
+    <h2>This website</h2>
+    <p>This website sets no cookies and runs no analytics or advertising scripts. It is served by Cloudflare, which processes standard request data (such as IP address and browser type) to deliver and protect the site, under Cloudflare’s privacy policy.</p>
+
+    <h2>Children</h2>
+    <p>Voffice does not knowingly collect any information from anyone, including children, because it collects no information at all.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be published on this page with a new date. Because the app’s source code is public, any change in behaviour is also visible in the <a href={GITHUB_URL} rel="noopener">repository history</a>.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy? Open an issue on <a href={`${GITHUB_URL}/issues`} rel="noopener">GitHub</a>.</p>
+  </article>
+</Base>
+
+<style>
+  .doc { max-width: calc(760px + var(--gutter) * 2); padding-block: clamp(48px, 8vw, 96px) clamp(80px, 10vw, 128px); }
+  header { display: grid; gap: 16px; margin-bottom: 40px; }
+  .summary { padding: 22px 24px; border-radius: 20px; background: var(--violet-wash); margin-bottom: 16px; }
+  .summary p { color: var(--ink); }
+  h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 40px 0 10px; }
+  p { color: var(--ink-2); line-height: 1.7; }
+  a { color: var(--violet-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  code { font-family: var(--font-mono); font-size: 0.88em; padding: 2px 6px; border-radius: 6px; background: var(--paper-2); }
+</style>

@@ -1,0 +1,78 @@
+---
+import Logo from './Logo.astro';
+import PlayLogo from './PlayLogo.astro';
+import { PLAY_URL } from '../consts';
+const onHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index';
+const base = onHome ? '' : '/';
+const links = [
+  { href: `${base}#features`, label: 'Features' },
+  { href: `${base}#privacy`, label: 'Privacy' },
+  { href: `${base}#formats`, label: 'Formats' },
+  { href: `${base}#faq`, label: 'FAQ' },
+];
+---
+<header class="site-header" data-header>
+  <div class="container bar">
+    <a href="/" class="brand" aria-label="Voffice home">
+      <Logo size={32} id="hdr" />
+      <span>Voffice</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul role="list">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="get" href={PLAY_URL} rel="noopener" data-cta="play-header">
+      <PlayLogo size={16} />
+      <span>Get the app</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    transition: background-color 240ms ease, box-shadow 240ms ease, backdrop-filter 240ms ease;
+  }
+  .site-header.scrolled {
+    background: color-mix(in oklab, var(--paper) 78%, transparent);
+    backdrop-filter: saturate(1.6) blur(16px);
+    -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: 24px; height: 72px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 760; font-size: 20px; letter-spacing: -0.035em; }
+  .brand :global(svg) { border-radius: 9px; box-shadow: 0 4px 14px -4px rgb(66 44 216 / 0.55); }
+  nav { margin-left: auto; }
+  nav ul { display: flex; gap: 4px; margin: 0; }
+  nav a {
+    display: inline-flex; align-items: center; height: 38px; padding-inline: 14px; border-radius: 999px;
+    font-size: 15px; font-weight: 560; color: var(--ink-2);
+    transition: color 160ms ease, background-color 160ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 5%, transparent); }
+  }
+  .get {
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding-inline: 16px;
+    border-radius: 999px; background: var(--ink); color: var(--paper);
+    font-size: 14.5px; font-weight: 650; letter-spacing: -0.01em;
+    transition: transform 160ms var(--ease-out), opacity 160ms ease;
+  }
+  .get:active { transform: scale(0.97); }
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .get { margin-left: auto; }
+    .bar { height: 64px; }
+  }
+</style>
+
+<script>
+  const h = document.querySelector('[data-header]');
+  if (h) {
+    const s = document.createElement('div');
+    s.style.cssText = 'position:absolute;top:0;height:8px;width:1px;pointer-events:none';
+    document.body.prepend(s);
+    new IntersectionObserver(([e]) => h.classList.toggle('scrolled', !e.isIntersecting)).observe(s);
+  }
+</script>

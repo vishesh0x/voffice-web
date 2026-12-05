@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import { formats } from '../data';
+const icons = { doc: 'doc', sheet: 'sheet', slide: 'slide', pdf: 'pdf', img: 'camera' } as const;
+---
+<section id="formats" class="section formats" aria-labelledby="formats-title">
+  <div class="container">
+    <header class="section-head center">
+      <p class="eyebrow reveal">Supported formats</p>
+      <h2 id="formats-title" class="h-section reveal" style="--i:1">Opens what your office sends you.</h2>
+      <p class="lede reveal" style="--i:2">Microsoft Office, LibreOffice and OpenDocument, PDF, Markdown and photos. Edits save back in the same format, so files keep working everywhere else.</p>
+    </header>
+
+    <div class="table reveal" role="table" aria-label="File formats Voffice opens and saves">
+      <div class="row head" role="row">
+        <span role="columnheader">Kind</span><span role="columnheader">Opens</span><span role="columnheader">Saves</span>
+      </div>
+      {formats.map((f) => (
+        <div class={`row k-${f.k}`} role="row">
+          <span role="rowheader" class="fam"><span class="ic"><Icon name={icons[f.k]} size={18} /></span>{f.family}</span>
+          <span role="cell" class="exts">{f.open.map((e) => <code>{e}</code>)}</span>
+          <span role="cell" class="exts">{f.save.map((e) => <code>{e}</code>)}</span>
+        </div>
+      ))}
+    </div>
+    <p class="foot muted">Legacy .doc, .xls and .ppt files open with their text, values and basic formatting; saving writes a modern copy.</p>
+  </div>
+</section>
+
+<style>
+  .table { border-radius: var(--radius); background: var(--card); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); overflow: hidden; }
+  .row { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 24px; align-items: center; padding: 18px 28px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .head { padding-block: 14px; background: var(--paper-2); font-size: 13px; font-weight: 650; color: var(--ink-3); }
+  .fam { display: inline-flex; align-items: center; gap: 12px; font-weight: 680; letter-spacing: -0.01em; }
+  .ic { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--w); color: var(--c); }
+  .exts { display: flex; flex-wrap: wrap; gap: 6px; }
+  code { font-family: var(--font-mono); font-size: 13px; font-weight: 500; padding: 4px 8px; border-radius: 8px; background: var(--paper-2); color: var(--ink-2); }
+  .foot { margin-top: 18px; font-size: 14px; text-align: center; }
+  @media (max-width: 760px) {
+    .head { display: none; }
+    .row { grid-template-columns: 1fr; gap: 10px; padding: 20px; }
+    .exts:nth-child(2)::before { content: 'Opens'; }
+    .exts:nth-child(3)::before { content: 'Saves'; }
+    .exts::before { width: 52px; font-size: 13px; font-weight: 600; color: var(--ink-3); align-self: center; }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+const stats = [
+  { n: '0', label: 'bytes of your files uploaded', note: 'There is no internet permission to upload with.' },
+  { n: '0', label: 'ads, trackers or accounts', note: 'Open it and start working. No sign-in, ever.' },
+  { n: '19', label: 'file formats it opens', note: 'Office, OpenDocument, PDF, Markdown and photos.' },
+  { n: '17', label: 'PDF tools built in', note: 'Sign, redact, merge, compress and more.' },
+];
+---
+<section class="promise" aria-label="Voffice at a glance">
+  <div class="container">
+    <ul class="row" role="list">
+      {stats.map((s, i) => (
+        <li class="stat reveal" style={`--i:${i}`}>
+          <span class="n">{s.n}</span>
+          <span class="label">{s.label}</span>
+          <span class="note">{s.note}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .promise { padding-bottom: clamp(24px, 4vw, 48px); }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin: 0; }
+  .stat { display: grid; align-content: start; gap: 6px; padding: 32px 24px 8px 0; }
+  .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
+  .n {
+    font-size: clamp(48px, 5.4vw, 72px); line-height: 1; font-weight: 760; letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums; margin-bottom: 10px;
+  }
+  .label { font-weight: 650; letter-spacing: -0.01em; }
+  .note { font-size: 15px; color: var(--ink-3); line-height: 1.5; }
+  @media (max-width: 900px) {
+    .row { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 420px) {
+    .stat, .stat + .stat { padding: 24px 12px 8px 0; }
+    .stat:nth-child(even) { padding-left: 14px; }
+  }
+</style>

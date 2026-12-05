@@ -1,0 +1,38 @@
+---
+import Logo from './Logo.astro';
+import PlayBadge from './PlayBadge.astro';
+---
+<section class="cta" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="box reveal">
+      <div class="mark"><Logo size={88} id="cta" /></div>
+      <h2 id="cta-title" class="h-section">Put the office <span class="serif">in your pocket.</span></h2>
+      <p class="lede">Free, private and offline. Download Voffice and open your first file in seconds, no sign-up in the way.</p>
+      <PlayBadge id="footer-play" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding-block: clamp(40px, 8vw, 96px) clamp(80px, 10vw, 128px); }
+  .box {
+    position: relative; overflow: hidden; display: grid; justify-items: center; gap: 22px; text-align: center;
+    padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 48px);
+    border-radius: clamp(28px, 4vw, 48px);
+    background:
+      radial-gradient(70% 90% at 50% 0%, color-mix(in oklab, var(--violet) 22%, transparent), transparent 70%),
+      var(--card);
+    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-md);
+    isolation: isolate;
+  }
+  .box::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(60% 70% at 50% 0%, #000, transparent);
+    -webkit-mask-image: radial-gradient(60% 70% at 50% 0%, #000, transparent);
+  }
+  .mark :global(svg) { border-radius: 22px; box-shadow: 0 20px 40px -12px rgb(66 44 216 / 0.6); transform: rotate(-6deg); transition: transform 600ms var(--ease-out); }
+  .box.in .mark :global(svg) { transform: rotate(0deg); }
+  .lede { margin-bottom: 10px; max-width: 46ch; }
+</style>

@@ -1,0 +1,133 @@
+---
+import { Picture } from 'astro:assets';
+import Tablet from './Tablet.astro';
+import Icon from './Icon.astro';
+import light from '../assets/screens/tablet-home.png';
+import dark from '../assets/screens/tablet-home-dark.png';
+
+const shortcuts = [
+  { k: ['Ctrl', 'S'], d: 'Save' },
+  { k: ['Ctrl', 'Z'], d: 'Undo' },
+  { k: ['Ctrl', 'F'], d: 'Find' },
+  { k: ['Ctrl', 'P'], d: 'Print' },
+  { k: ['F5'], d: 'Present' },
+  { k: ['Ctrl', 'O'], d: 'Open' },
+];
+const adaptive = [
+  { icon: 'devices', t: 'Phones to desktop windows', d: 'Floating navigation on phones, a navigation rail and list-detail layouts on tablets and Chromebooks.' },
+  { icon: 'layers', t: 'Foldables and multi-window', d: 'Tabletop and book postures, drag and drop between apps, and any file in a window of its own.' },
+  { icon: 'keyboard', t: 'Keyboard and mouse', d: 'Right-click menus, Ctrl + wheel zoom, Shift + click ranges and a shortcut sheet on Meta + /.' },
+] as const;
+---
+<section id="screens" class="section screens" aria-labelledby="screens-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow reveal">Every screen</p>
+      <h2 id="screens-title" class="h-section reveal" style="--i:1">At home on a tablet. <span class="serif">Fluent with a keyboard.</span></h2>
+    </header>
+
+    <div class="compare reveal" data-compare style="--pos:50%">
+      <Tablet src={light} alt="Voffice on a tablet in the light theme: navigation rail, search, quick actions and recent files">
+        <div class="dark" aria-hidden="true">
+          <Picture src={dark} alt="" formats={['avif']} fallbackFormat="webp" widths={[640, 1024, 1440, 2044]} sizes="(max-width: 1240px) 92vw, 1100px" loading="lazy" decoding="async" />
+        </div>
+        <div class="handle" aria-hidden="true"><span><Icon name="arrow" size={14} /><Icon name="arrow" size={14} /></span></div>
+        <label class="sr-only" for="theme-compare">Compare the light and dark themes</label>
+        <input id="theme-compare" type="range" min="0" max="100" value="50" step="1" />
+        <span class="tag l" aria-hidden="true">Light</span>
+        <span class="tag d" aria-hidden="true">Dark</span>
+      </Tablet>
+    </div>
+
+    <div class="below">
+      <ul role="list" class="adaptive">
+        {adaptive.map((a, i) => (
+          <li class="reveal" style={`--i:${i}`}>
+            <span class="ic"><Icon name={a.icon} size={20} /></span>
+            <h3>{a.t}</h3>
+            <p>{a.d}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="keys reveal" style="--i:3">
+        <h3>Shortcuts you already know</h3>
+        <dl>
+          {shortcuts.map((s) => (
+            <div><dt>{s.k.map((k, i) => <>{i > 0 && <span class="plus">+</span>}<kbd>{k}</kbd></>)}</dt><dd>{s.d}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .compare { position: relative; }
+  .dark {
+    position: absolute; inset: 0; z-index: 1;
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .dark :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .handle {
+    position: absolute; top: 0; bottom: 0; left: var(--pos); z-index: 2; width: 2px; margin-left: -1px;
+    background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 0 20px rgb(0 0 0 / 0.25);
+    pointer-events: none;
+  }
+  .handle span {
+    position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%; transform: translate(-50%, -50%);
+    background: #fff; color: #15131f; box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+    transition: transform 160ms var(--ease-out);
+  }
+  .handle span :global(svg:first-child) { transform: scaleX(-1); margin-right: -4px; }
+  .compare input {
+    position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0;
+    opacity: 0; cursor: ew-resize; touch-action: pan-y;
+  }
+  .compare:has(input:active) .handle span { transform: translate(-50%, -50%) scale(0.94); }
+  .compare:has(input:focus-visible) .handle span { outline: 2px solid var(--violet); outline-offset: 3px; }
+  .tag {
+    position: absolute; top: 14px; z-index: 2; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 650;
+    pointer-events: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .tag.l { left: 14px; background: rgb(255 255 255 / 0.8); color: #15131f; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06); }
+  .tag.d { right: 14px; background: rgb(0 0 0 / 0.55); color: #fff; }
+
+  .below { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(32px, 5vw, 72px); margin-top: clamp(48px, 6vw, 80px); align-items: start; }
+  .adaptive { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 0; }
+  .adaptive li { display: grid; gap: 10px; align-content: start; }
+  .ic { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--violet-wash); color: var(--violet-deep); }
+  h3 { font-size: 17px; font-weight: 680; letter-spacing: -0.015em; }
+  .adaptive p { color: var(--ink-3); font-size: 15px; line-height: 1.55; }
+
+  .keys { padding: 24px; border-radius: 24px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
+  .keys h3 { margin-bottom: 14px; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0; }
+  dl div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  dt { display: inline-flex; align-items: center; gap: 4px; }
+  dd { margin: 0; font-size: 14px; color: var(--ink-3); }
+  .plus { color: var(--ink-3); font-size: 12px; }
+  kbd {
+    display: inline-grid; place-items: center; min-width: 30px; height: 28px; padding-inline: 7px; border-radius: 8px;
+    font: 600 12.5px/1 var(--font-sans); color: var(--ink);
+    background: var(--paper); box-shadow: inset 0 0 0 1px var(--line-2), inset 0 -2px 0 var(--line-2);
+  }
+  @media (max-width: 1000px) {
+    .below { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .adaptive { grid-template-columns: 1fr; }
+    .handle span { width: 36px; height: 36px; }
+    .tag { top: 8px; font-size: 11px; }
+    .tag.l { left: 8px; } .tag.d { right: 8px; }
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-compare]')) {
+    const input = root.querySelector<HTMLInputElement>('input')!;
+    const set = () => root.style.setProperty('--pos', `${input.value}%`);
+    input.addEventListener('input', set);
+    set();
+  }
+</script>
