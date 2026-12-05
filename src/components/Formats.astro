@@ -1,47 +1,46 @@
 ---
-import Icon from './Icon.astro';
 import { formats } from '../data';
-const icons = { doc: 'doc', sheet: 'sheet', slide: 'slide', pdf: 'pdf', img: 'camera' } as const;
 ---
-<section id="formats" class="section formats" aria-labelledby="formats-title">
+<section id="formats" class="section" aria-labelledby="formats-title">
   <div class="container">
-    <header class="section-head center">
-      <p class="eyebrow reveal">Supported formats</p>
-      <h2 id="formats-title" class="h-section reveal" style="--i:1">Opens what your office sends you.</h2>
-      <p class="lede reveal" style="--i:2">Microsoft Office, LibreOffice and OpenDocument, PDF, Markdown and photos. Edits save back in the same format, so files keep working everywhere else.</p>
-    </header>
-
-    <div class="table reveal" role="table" aria-label="File formats Voffice opens and saves">
-      <div class="row head" role="row">
-        <span role="columnheader">Kind</span><span role="columnheader">Opens</span><span role="columnheader">Saves</span>
-      </div>
-      {formats.map((f) => (
-        <div class={`row k-${f.k}`} role="row">
-          <span role="rowheader" class="fam"><span class="ic"><Icon name={icons[f.k]} size={18} /></span>{f.family}</span>
-          <span role="cell" class="exts">{f.open.map((e) => <code>{e}</code>)}</span>
-          <span role="cell" class="exts">{f.save.map((e) => <code>{e}</code>)}</span>
-        </div>
-      ))}
+    <div class="section-head">
+      <h2 id="formats-title" class="h-section rule">Opens what your office <span class="mark">sends you</span></h2>
+      <p class="lede">Microsoft Office, LibreOffice and OpenDocument, PDF, Markdown and photos. Edits save back in the same format, so the file keeps working everywhere else.</p>
     </div>
-    <p class="foot muted">Legacy .doc, .xls and .ppt files open with their text, values and basic formatting; saving writes a modern copy.</p>
+
+    <table>
+      <caption class="sr-only">File formats Voffice opens and saves</caption>
+      <thead><tr><th scope="col">Kind</th><th scope="col">Opens</th><th scope="col">Saves</th></tr></thead>
+      <tbody>
+        {formats.map((f) => (
+          <tr class={`k-${f.k}`}>
+            <th scope="row"><span class="dot" aria-hidden="true"></span>{f.family}</th>
+            <td data-l="Opens">{f.open.join('  ')}</td>
+            <td data-l="Saves">{f.save.join('  ')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="foot muted">Legacy .doc and .xls files open with their text, values and basic formatting; saving writes a modern copy. Old .ppt decks open in the full slide editor.</p>
   </div>
 </section>
 
 <style>
-  .table { border-radius: var(--radius); background: var(--card); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); overflow: hidden; }
-  .row { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 24px; align-items: center; padding: 18px 28px; }
-  .row + .row { border-top: 1px solid var(--line); }
-  .head { padding-block: 14px; background: var(--paper-2); font-size: 13px; font-weight: 650; color: var(--ink-3); }
-  .fam { display: inline-flex; align-items: center; gap: 12px; font-weight: 680; letter-spacing: -0.01em; }
-  .ic { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--w); color: var(--c); }
-  .exts { display: flex; flex-wrap: wrap; gap: 6px; }
-  code { font-family: var(--font-mono); font-size: 13px; font-weight: 500; padding: 4px 8px; border-radius: 8px; background: var(--paper-2); color: var(--ink-2); }
-  .foot { margin-top: 18px; font-size: 14px; text-align: center; }
-  @media (max-width: 760px) {
-    .head { display: none; }
-    .row { grid-template-columns: 1fr; gap: 10px; padding: 20px; }
-    .exts:nth-child(2)::before { content: 'Opens'; }
-    .exts:nth-child(3)::before { content: 'Saves'; }
-    .exts::before { width: 52px; font-size: 13px; font-weight: 600; color: var(--ink-3); align-self: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  thead th { text-align: left; font-weight: 500; font-size: 13px; color: var(--ink-3); padding: 0 16px 10px 0; border-bottom: 1px solid var(--ink); }
+  tbody th, td { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--hair); vertical-align: baseline; text-align: left; }
+  tbody th { font-weight: 500; white-space: nowrap; width: 22%; }
+  tbody th .dot { margin-right: 12px; }
+  td { color: var(--ink-2); white-space: pre-wrap; word-spacing: 0.2em; }
+  tbody tr { transition: background-color 160ms ease; }
+  @media (hover: hover) and (pointer: fine) { tbody tr:hover { background: color-mix(in oklab, var(--c) 5%, transparent); } }
+  .foot { margin-top: 16px; font-size: 13px; max-width: 80ch; }
+  @media (max-width: 720px) {
+    thead { display: none; }
+    tbody tr { display: grid; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+    tbody th, td { border: 0; padding: 2px 0; width: auto; }
+    tbody th { margin-bottom: 6px; }
+    td { display: grid; grid-template-columns: 64px 1fr; }
+    td::before { content: attr(data-l); color: var(--ink-3); font-size: 13px; word-spacing: normal; }
   }
 </style>

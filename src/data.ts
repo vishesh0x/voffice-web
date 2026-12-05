@@ -1,10 +1,10 @@
 // Content shared by the page and its structured data, so the two never drift apart.
 
 export const formats = [
-  { family: 'Documents', k: 'doc', open: ['.docx', '.doc', '.odt', '.rtf', '.txt', '.md'], save: ['.docx', '.odt', '.rtf', '.txt', '.md', '.pdf'] },
-  { family: 'Spreadsheets', k: 'sheet', open: ['.xlsx', '.xls', '.ods', '.csv'], save: ['.xlsx', '.ods', '.csv', '.pdf'] },
-  { family: 'Presentations', k: 'slide', open: ['.pptx', '.ppt', '.odp'], save: ['.pptx', '.odp', '.pdf'] },
-  { family: 'PDF', k: 'pdf', open: ['.pdf'], save: ['.pdf', '.jpg', '.png', '.txt'] },
+  { family: 'Documents', k: 'doc', open: ['.docx', '.doc', '.odt', '.fodt', '.rtf', '.md', '.txt'], save: ['.docx', '.odt', '.rtf', '.pdf', '.html', '.md', '.txt'] },
+  { family: 'Spreadsheets', k: 'sheet', open: ['.xlsx', '.xls', '.ods', '.fods', '.csv'], save: ['.xlsx', '.ods', '.csv', '.pdf'] },
+  { family: 'Presentations', k: 'slide', open: ['.pptx', '.ppt', '.pps', '.pot', '.odp', '.fodp'], save: ['.pptx', '.odp', '.pdf'] },
+  { family: 'PDF', k: 'pdf', open: ['.pdf'], save: ['.pdf', '.docx', '.xlsx', '.jpg', '.png', '.txt'] },
   { family: 'Images', k: 'img', open: ['.jpg', '.png', '.webp', '.heic'], save: ['.pdf'] },
 ] as const;
 
