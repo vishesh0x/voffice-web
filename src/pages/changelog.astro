@@ -1,48 +1,93 @@
 ---
 import Prose from '../layouts/Prose.astro';
 import PlayBadge from '../components/PlayBadge.astro';
+import { RELEASES_URL } from '../consts';
+
+// From fastlane/metadata/android/en-US/changelogs in vishesh0x/voffice, newest first.
 const releases = [
-  {
-    v: '1.1.1',
-    notes: [
-      'Documents: fonts, sizes, colours, highlight, strikethrough, super/subscript, links, indent, spacing, page breaks, contents, page setup, word count',
-      'Slides: new slides from layouts, text boxes, line formatting, backgrounds, notes, drawing order, move/resize on the slide, undo/redo, transitions in the show',
-      'Sheets: select columns, rows and ranges; underline and text colour; rename, duplicate and delete sheets; find & replace',
-      'New icon, smoother animations, .doc in Recents',
-    ],
-  },
-  {
-    v: '1.1.0',
-    notes: [
-      'New home screen: one scrolling page with quick actions',
-      'Floating navigation bar redesigned',
-      'Better layouts for landscape phones, tablets and foldables',
-      'Smaller downloads (only the ABIs you need)',
-    ],
-  },
+  { v: '2.0.0', notes: [
+    'New look: Paper Mono font, box-shaped buttons, more themes',
+    'Word: mail merge, watermarks, columns, different first page, track changes, spell check',
+    'PDF: crop, edit properties, PDF to Word and Excel, compare two PDFs, edit bookmarks and comments',
+    'Flat OpenDocument files (.fodt, .fodp, .fods) open',
+    'Many fixes from two full test passes',
+  ] },
+  { v: '1.7.0', notes: [
+    'PowerPoint 97–2003 (.ppt, .pps, .pot) files open in the full slide editor with layout, pictures, notes and transitions',
+    'Word: multi-level lists, Subtitle, Heading 4 and Code styles, find bar with match case and whole words, change case, format painter, symbols, date and time, read aloud, save a copy as Word, ODT, RTF, PDF, web page, Markdown or text',
+    'PDF: lines, arrows, rectangles, ellipses and typed text in Draw & sign; insert pages from another PDF; copy the text of a page',
+  ] },
+  { v: '1.6.0', notes: [
+    'Slides: entrance effects (appear, fade, fly in, zoom, wipe), hide slides, slide numbers, apply background or transition to all, find and replace',
+    'Slide show: pen, laser pointer, black or white screen, slide grid and jump to slide',
+    'One consistent button style across the app, and smoother opening and closing of documents',
+  ] },
+  { v: '1.5.0', notes: [
+    'Slides: make any text, picture or shape appear on click, kept in .pptx and .odp',
+    'Presenter view shows how many clicks are left on the slide',
+    'The table of contents updates its headings and page numbers whenever you save, print or export',
+  ] },
+  { v: '1.4.0', notes: [
+    'Rename files from Home',
+    'Sheets: conditional formatting and data validation (drop-down lists, number limits), kept in .xlsx and .ods',
+    'PDF forms can be filled in Hindi, Arabic, Chinese and other scripts, and flattened',
+    'Redact by search: black out every match of a name or number at once',
+    'Table of contents with page numbers',
+    'Unsaved slide decks are recovered like documents and sheets',
+  ] },
+  { v: '1.3.0', notes: [
+    'New look: warm paper, ink and one accent colour',
+    'Unsaved changes in documents, sheets and slides survive the app being closed in the background',
+    'Very wide sheets open, scroll and save quickly',
+    'Watermarks work in Hindi, Arabic, Chinese, Japanese, Korean and emoji',
+    'Renaming a sheet updates formulas that refer to it',
+    'CSV and text files in Windows-1252 or UTF-16 open correctly',
+  ] },
+  { v: '1.2.0', notes: [
+    'Zoom in documents, sheets, slides and pictures: pinch, Ctrl + mouse wheel or Ctrl + = / - / 0',
+    'Scanner filters that adapt to the page: shadows and colour casts removed, faint receipts come out dark',
+    'Tables in documents keep their formatting in .docx and .odt',
+    'Files opened from other apps close back to that app; pictures can be shared to Voffice',
+  ] },
+  { v: '1.1.1', notes: [
+    'Documents: fonts, sizes, colours, highlight, links, indent, spacing, page breaks, contents, page setup, word count',
+    'Slides: new slides from layouts, text boxes, backgrounds, notes, move and resize on the slide, undo and redo, transitions',
+    'Sheets: select columns, rows and ranges; rename, duplicate and delete sheets; find and replace',
+    'New icon and smoother animations',
+  ] },
+  { v: '1.1.0', notes: [
+    'New home screen: one scrolling page with quick actions',
+    'Better layouts for landscape phones, tablets and foldables',
+    'Smaller downloads, with only the code your phone needs',
+  ] },
 ];
 ---
 <Prose
   title="What’s New · Voffice Changelog"
-  description="Release notes for Voffice, the private offline office suite for Android: new document, spreadsheet, slide and PDF features in each version."
-  eyebrow="Changelog"
+  description="Release notes for Voffice, the private offline office suite for Android: what changed in every version, up to 2.0 with mail merge, track changes and PDF to Word."
 >
-  <Fragment slot="heading">What’s <span class="serif">new.</span></Fragment>
+  <Fragment slot="heading">What’s <span class="mark">new</span></Fragment>
 
   <ol role="list" class="releases">
     {releases.map((r, i) => (
       <li>
-        <h2>Version {r.v} {i === 0 && <span class="kind k-sheet">Latest</span>}</h2>
+        <h2><span class="v">{r.v}</span>{i === 0 && <span class="latest">Latest</span>}</h2>
         <ul>{r.notes.map((n) => <li>{n}</li>)}</ul>
       </li>
     ))}
   </ol>
-  <div class="get"><PlayBadge /></div>
+  <div class="get"><PlayBadge /><a class="btn btn-line" href={RELEASES_URL} rel="noopener">Download APK</a></div>
 </Prose>
 
 <style>
-  .releases { margin: 0; display: grid; gap: 8px; }
-  .releases > li { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-  .releases h2 { display: flex; align-items: center; gap: 10px; color: var(--ink); }
-  .get { margin-top: 40px; }
+  .releases { margin: 0; }
+  .releases > li { display: grid; grid-template-columns: 120px 1fr; gap: 8px 24px; padding: 28px 0; border-bottom: 1px solid var(--hair); }
+  .releases > li:first-child { padding-top: 0; }
+  .releases h2 { margin: 0 !important; display: grid; align-content: start; gap: 8px; }
+  .v { font-size: 22px; letter-spacing: -0.03em; }
+  .latest { justify-self: start; font-size: 12px; padding: 2px 8px; border-radius: var(--r-paper); background: var(--accent); color: #fff; letter-spacing: 0; }
+  .releases ul { margin: 0 !important; }
+  .get { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .get .btn { height: 56px; }
+  @media (max-width: 600px) { .releases > li { grid-template-columns: 1fr; } .releases h2 { grid-auto-flow: column; justify-content: start; align-items: center; } }
 </style>
