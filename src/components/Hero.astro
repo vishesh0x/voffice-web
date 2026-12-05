@@ -2,167 +2,69 @@
 import Phone from './Phone.astro';
 import PlayBadge from './PlayBadge.astro';
 import Icon from './Icon.astro';
-import { GITHUB_URL } from '../consts';
+import { APP_VERSION, RELEASES_URL } from '../consts';
 import home from '../assets/screens/phone-home.png';
 import doc from '../assets/screens/phone-document.png';
-
-const files = [
-  { name: 'report.docx', meta: 'Edited · offline', k: 'doc', icon: 'doc', pos: 'f1' },
-  { name: 'sales.xlsx', meta: '=SUM(B2:B5)', k: 'sheet', icon: 'sheet', pos: 'f2' },
-  { name: 'launch.pptx', meta: 'Presenting', k: 'slide', icon: 'slide', pos: 'f3' },
-  { name: 'lease.pdf', meta: 'Signed on device', k: 'pdf', icon: 'pdf', pos: 'f4' },
-] as const;
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="bg" aria-hidden="true"></div>
   <div class="container grid">
     <div class="copy">
-      <p class="pill rise" style="--d:0">
-        <span class="dot" aria-hidden="true"></span>
-        No internet permission. Not even one.
+      <h1 id="hero-title" class="h-display rule enter" style="--d:0">Your whole office, <span class="mark">offline</span></h1>
+      <p class="lede enter" style="--d:1">
+        Open, edit and create Word, Excel, PowerPoint and PDF files on Android, and scan paper into searchable PDFs.
+        Voffice has no internet permission, so your documents never leave the phone.
       </p>
-      <h1 id="hero-title" class="h-display rise" style="--d:1">
-        Your whole office.<br /><span class="serif accent">Offline.</span>
-      </h1>
-      <p class="lede rise" style="--d:2">
-        Open, edit and create Word, Excel, PowerPoint and PDF files, and scan paper into searchable PDFs.
-        Voffice runs entirely on your Android device. No ads, no account, no cloud.
-      </p>
-      <div class="ctas rise" style="--d:3">
+      <div class="actions enter" style="--d:2">
         <PlayBadge id="hero-play" />
-        <a class="btn btn-ghost" href={GITHUB_URL} rel="noopener">
-          <Icon name="github" size={18} />
-          Open source
-        </a>
+        <a class="btn btn-line apk" href={RELEASES_URL} rel="noopener"><Icon name="download" size={18} />Download APK</a>
       </div>
-      <ul class="facts rise" style="--d:4" role="list">
-        <li><Icon name="check" size={16} /> Free</li>
-        <li><Icon name="check" size={16} /> Android 10 and up</li>
-        <li><Icon name="check" size={16} /> Phones, tablets &amp; Chromebooks</li>
-      </ul>
+      <p class="facts enter" style="--d:3">
+        <span>v{APP_VERSION}</span><span>Android 10+</span><span>Free, no ads</span><span>No account</span>
+      </p>
     </div>
-
-    <div class="visual" aria-label="Voffice on a phone: the home screen and a document">
-      <div class="glow" aria-hidden="true"></div>
-      <Phone src={doc} alt="Editing report.docx in Voffice: headings, lists, a table and a picture" class="back" sizes="(max-width: 900px) 46vw, 260px" />
-      <Phone src={home} alt="Voffice home screen with recent files, search and quick actions to scan, open, convert and use PDF tools" class="front" eager sizes="(max-width: 900px) 58vw, 320px" />
-      {files.map((f, i) => (
-        <div class:list={['file', f.pos]} style={`--i:${i}`} aria-hidden="true">
-          <span class:list={['ico', `k-${f.k}`]}><Icon name={f.icon} size={18} /></span>
-          <span class="txt"><strong>{f.name}</strong><span>{f.meta}</span></span>
-        </div>
-      ))}
+    <div class="visual" role="img" aria-label="Voffice on two phones: the Files home screen and a Word document being edited">
+      <Phone src={doc} alt="" class="p-back" sizes="(max-width: 900px) 44vw, 280px" />
+      <Phone src={home} alt="" class="p-front" eager sizes="(max-width: 900px) 48vw, 300px" />
     </div>
   </div>
 </section>
 
 <style>
-  .hero { position: relative; padding-top: clamp(32px, 6vw, 72px); padding-bottom: clamp(64px, 9vw, 120px); isolation: isolate; }
-  .bg {
-    position: absolute; inset: -72px 0 0; z-index: -1; pointer-events: none;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 56px 56px;
-    background-position: center -1px;
-    mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 20%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 20%, transparent 75%);
-    opacity: 0.7;
-  }
-  .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: clamp(32px, 5vw, 72px); }
+  .hero { padding-top: clamp(40px, 7vw, 88px); overflow: hidden; }
+  .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .copy { display: grid; gap: 28px; padding-bottom: clamp(48px, 7vw, 96px); }
+  h1 { max-width: 11ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .apk { height: 56px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 13px; color: var(--ink-3); }
+  .facts span + span::before { content: '·'; margin-inline: 10px; color: var(--hair-2); }
 
-  .pill {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 7px 14px 7px 10px; border-radius: 999px;
-    background: var(--card); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);
-    font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 28px;
-  }
-  .dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--sheet); }
-  .dot::after {
-    content: ''; position: absolute; inset: -4px; border-radius: 50%;
-    border: 2px solid var(--sheet); opacity: 0;
-    animation: ping 2.6s var(--ease-out) infinite 1.2s;
-  }
-  @keyframes ping { 0% { transform: scale(0.6); opacity: 0.6; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+  /* The phones run past the hero's bottom edge, like the store's feature graphic */
+  .visual { position: relative; align-self: end; height: clamp(440px, 46vw, 600px); }
+  .visual :global(.phone) { position: absolute; }
+  .visual :global(.p-back) { width: clamp(200px, 21vw, 270px); left: 0; top: 12%; }
+  .visual :global(.p-front) { width: clamp(220px, 23vw, 296px); right: 0; top: 0; }
 
-  h1 { margin-bottom: 28px; }
-  .accent {
-    font-size: 1.12em; line-height: 0.9; letter-spacing: -0.035em;
-    background: linear-gradient(100deg, var(--violet-deep) 10%, var(--violet) 55%, #b06cff 95%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    padding-right: 0.06em;
-  }
-  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 36px; }
-  .ctas .btn { --h: 60px; border-radius: 16px; padding-inline: 22px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 28px; font-size: 14.5px; color: var(--ink-3); }
-  .facts li { display: inline-flex; align-items: center; gap: 6px; }
-  .facts :global(svg) { color: var(--sheet); }
-
-  /* On-load entrance: rare, so it can carry a little delight */
-  .rise { animation: rise 900ms var(--ease-out) both; animation-delay: calc(var(--d) * 80ms + 60ms); }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
-
-  /* Visual */
-  .visual { position: relative; height: clamp(520px, 58vw, 660px); }
-  .glow {
-    position: absolute; inset: 10% 5% 0 15%; z-index: -1; border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--violet) 45%, transparent), transparent);
-    filter: blur(30px); opacity: 0.55;
-  }
-  .visual :global(.front) {
-    position: absolute; width: clamp(240px, 26vw, 316px); right: 10%; top: 0;
-    animation: phone-in 1100ms var(--ease-out) both 200ms;
-  }
-  .visual :global(.back) {
-    position: absolute; width: clamp(200px, 21vw, 256px); left: 2%; top: 12%;
-    transform: rotate(-7deg); opacity: 0.98;
-    animation: phone-back-in 1200ms var(--ease-out) both 360ms;
-  }
-  @keyframes phone-in { from { opacity: 0; transform: translateY(40px) scale(0.97); } }
-  @keyframes phone-back-in { from { opacity: 0; transform: translateY(40px) rotate(-2deg); } }
-
-  .file {
-    position: absolute; display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px 10px 10px; border-radius: 16px;
-    background: color-mix(in oklab, var(--card) 88%, transparent);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-md);
-    font-size: 13px; line-height: 1.25;
-    animation: chip-in 800ms var(--ease-out) both, float 7s ease-in-out infinite;
-    animation-delay: calc(700ms + var(--i) * 90ms), calc(var(--i) * -1.7s);
-  }
-  .file .ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--w); color: var(--c); }
-  .file .txt { display: grid; }
-  .file strong { font-weight: 680; letter-spacing: -0.01em; }
-  .file .txt span { color: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
-  .f1 { top: 6%; left: -2%; }
-  .f2 { top: 44%; right: -4%; }
-  .f3 { bottom: 14%; left: 4%; }
-  .f4 { bottom: 4%; right: -2%; }
-  @keyframes chip-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
-  @keyframes float { 50% { translate: 0 -8px; } }
-
+  /* Enters once on load */
+  .enter { animation: enter 800ms var(--ease-out) both; animation-delay: calc(var(--d) * 70ms); }
+  .visual :global(.p-front) { animation: rise 1000ms var(--ease-out) both 160ms; }
+  .visual :global(.p-back) { animation: rise 1000ms var(--ease-out) both 260ms; }
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(48px); } }
   @media (prefers-reduced-motion: reduce) {
-    .rise, .visual :global(.front), .visual :global(.back) { animation: fade 400ms ease both; }
-    .file { animation: fade 400ms ease both; }
-    .dot::after { animation: none; }
+    .enter, .visual :global(.phone) { animation: fade 300ms ease both !important; }
     @keyframes fade { from { opacity: 0; } }
   }
 
   @media (max-width: 900px) {
     .grid { grid-template-columns: 1fr; }
-    .copy { text-align: left; }
-    .visual { height: auto; aspect-ratio: 1 / 1.08; max-width: 520px; width: 100%; margin-inline: auto; }
-    .visual :global(.front) { width: 52%; right: 8%; }
-    .visual :global(.back) { width: 42%; left: 6%; }
-    .f2 { right: 0; }
-    .f1 { left: 0; }
+    .copy { padding-bottom: 8px; }
+    h1 { max-width: 14ch; }
+    .visual { height: auto; aspect-ratio: 1 / 1; width: 100%; max-width: 520px; margin-inline: auto; }
+    .visual :global(.p-back) { width: 44%; left: 4%; }
+    .visual :global(.p-front) { width: 48%; right: 4%; }
   }
   @media (max-width: 480px) {
-    .file { padding: 8px 10px 8px 8px; font-size: 12px; }
-    .file .ico { width: 28px; height: 28px; border-radius: 8px; }
-    .file .txt span { display: none; }
-    .ctas :global(.play) { flex: 1 1 auto; justify-content: center; }
-    .ctas .btn { flex: 1 1 auto; }
+    .actions > :global(*) { flex: 1 1 100%; justify-content: center; }
   }
 </style>
