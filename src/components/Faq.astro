@@ -1,12 +1,13 @@
 ---
 import { faqs } from '../data';
+import { CONTACT_EMAIL } from '../consts';
 ---
 <section id="faq" class="section faq" aria-labelledby="faq-title">
   <div class="container grid">
     <header class="section-head">
       <p class="eyebrow reveal">FAQ</p>
       <h2 id="faq-title" class="h-section reveal" style="--i:1">Questions, <span class="serif">answered.</span></h2>
-      <p class="lede reveal" style="--i:2">Something else? Open an issue on GitHub and it will get a reply from the person who builds the app.</p>
+      <p class="lede reveal" style="--i:2">Something else? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and the person who builds the app will reply.</p>
     </header>
     <div class="list">
       {faqs.map((f, i) => (
@@ -22,6 +23,7 @@ import { faqs } from '../data';
 <style>
   .grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
   .section-head { position: sticky; top: 104px; margin-bottom: 0; }
+  .lede a { color: var(--violet-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .list { border-top: 1px solid var(--line); }
   details { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
   summary {

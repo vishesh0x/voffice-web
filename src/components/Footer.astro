@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { AUTHOR, GITHUB_URL, PLAY_URL, APP_VERSION } from '../consts';
+import { AUTHOR, CONTACT_EMAIL, GITHUB_URL, PLAY_URL, APP_VERSION } from '../consts';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -24,6 +24,7 @@ const year = new Date().getFullYear();
         <li><a href={PLAY_URL} rel="noopener">Google Play</a></li>
         <li><a href={GITHUB_URL} rel="noopener">Source code</a></li>
         <li><a href={`${GITHUB_URL}/issues`} rel="noopener">Report an issue</a></li>
+        <li><a href={`mailto:${CONTACT_EMAIL}`}>Email</a></li>
       </ul>
     </nav>
     <nav aria-label="Legal">

@@ -10,9 +10,9 @@ import Screens from '../components/Screens.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import { faqs } from '../data';
-import { APP_ID, APP_VERSION, AUTHOR, DESCRIPTION, GITHUB_URL, PLAY_URL, SITE_URL } from '../consts';
+import { APP_ID, APP_VERSION, AUTHOR, CONTACT_EMAIL, DESCRIPTION, GITHUB_URL, PLAY_URL, SITE_URL } from '../consts';
 
-const author = { '@type': 'Person', name: AUTHOR, url: 'https://github.com/vishesh0x' };
+const author = { '@type': 'Person', name: AUTHOR, email: CONTACT_EMAIL, url: 'https://github.com/vishesh0x' };
 const jsonLd = [
   {
     '@context': 'https://schema.org',
