@@ -42,10 +42,14 @@
   --r-control: 6px;
   --r-card: 8px;
   --r-panel: 16px;
+
+  --play-edge: #1a1917;
+  --cta-mark: var(--accent);
 }
 
+/* Dark: follows the system unless the visitor picked a theme with the header toggle (html[data-theme]). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     color-scheme: dark;
     --paper: #141311;
     --paper-2: #1c1b18;
@@ -63,7 +67,30 @@
     --k-slide: #f09a68;
     --k-pdf: #f08a82;
     --k-img: #b9a0dc;
+    --play-edge: var(--hair-2);
+    --cta-mark: #c4421a;
   }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #141311;
+  --paper-2: #1c1b18;
+  --sheet: #1f1e1b;
+  --ink: #f3f0e8;
+  --ink-2: #c3beb3;
+  --ink-3: #9a9488;
+  --hair: #34322d;
+  --hair-2: #45423b;
+  --accent: #ff8f66;
+  --accent-ink: #ff8f66;
+  --on-ink: #141311;
+  --k-doc: #8fb0e8;
+  --k-sheet: #7fc49a;
+  --k-slide: #f09a68;
+  --k-pdf: #f08a82;
+  --k-img: #b9a0dc;
+  --play-edge: var(--hair-2);
+  --cta-mark: #c4421a;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -195,3 +222,6 @@ kbd {
   border-radius: var(--r-paper); border: 1px solid var(--hair-2); border-bottom-width: 2px;
   background: var(--sheet); font: 500 12px/1 var(--mono); color: var(--ink);
 }
+
+/* Theme switch: a short cross-fade where View Transitions exist */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: ease; }

@@ -30,12 +30,11 @@ import { APP_VERSION, RELEASES_URL } from '../consts';
   .copy { display: grid; gap: 20px; justify-items: start; }
   .copy :global(svg) { border-radius: 14px; box-shadow: 0 0 0 1px color-mix(in oklab, var(--on-ink) 18%, transparent); }
   .box .lede { color: color-mix(in oklab, var(--on-ink) 72%, var(--ink)); max-width: 44ch; }
-  .box .mark { color: var(--accent); }
+  .box .mark { color: var(--cta-mark); }
   .get { display: grid; gap: 12px; justify-items: start; }
   .get :global(.play) { background: var(--on-ink); color: var(--ink); }
   .get .btn-line { color: var(--on-ink); border-color: color-mix(in oklab, var(--on-ink) 30%, transparent); height: 56px; }
   @media (hover: hover) and (pointer: fine) { .get .btn-line:hover { border-color: var(--on-ink); } }
   .note { font-size: 13px; color: color-mix(in oklab, var(--on-ink) 60%, var(--ink)); }
-  @media (prefers-color-scheme: dark) { .box .mark { color: #c4421a; } }
   @media (max-width: 860px) { .box { grid-template-columns: 1fr; } }
 </style>

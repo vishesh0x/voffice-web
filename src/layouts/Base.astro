@@ -45,8 +45,8 @@ const ogImage = new URL(image, SITE_URL).href;
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" data-tc />
+    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" data-tc />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Voffice" />
@@ -67,7 +67,18 @@ const ogImage = new URL(image, SITE_URL).href;
     <link rel="sitemap" href="/sitemap-index.xml" />
     {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      // Before first paint: apply a theme picked with the header toggle; otherwise the system setting decides.
+      (function () {
+        var d = document.documentElement, t = null;
+        d.classList.add('js');
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t === 'light' || t === 'dark') {
+          d.dataset.theme = t;
+          document.querySelectorAll('meta[data-tc]').forEach(function (m) { m.content = t === 'dark' ? '#141311' : '#f7f5f0'; });
+        }
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
