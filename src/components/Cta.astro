@@ -1,38 +1,41 @@
 ---
 import Logo from './Logo.astro';
 import PlayBadge from './PlayBadge.astro';
+import { APP_VERSION, RELEASES_URL } from '../consts';
 ---
 <section class="cta" aria-labelledby="cta-title">
   <div class="container">
-    <div class="box reveal">
-      <div class="mark"><Logo size={88} id="cta" /></div>
-      <h2 id="cta-title" class="h-section">Put the office <span class="serif">in your pocket.</span></h2>
-      <p class="lede">Free, private and offline. Download Voffice and open your first file in seconds, no sign-up in the way.</p>
-      <PlayBadge id="footer-play" />
+    <div class="box">
+      <div class="copy">
+        <Logo size={64} id="cta" />
+        <h2 id="cta-title" class="h-section">Put the office <span class="mark">in your pocket</span></h2>
+        <p class="lede">Free, private and offline. Open your first file in seconds, with no sign-up in the way.</p>
+      </div>
+      <div class="get">
+        <PlayBadge id="footer-play" />
+        <a class="btn btn-line" href={RELEASES_URL} rel="noopener">Download APK</a>
+        <p class="note">Version {APP_VERSION} · Android 10 and later</p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .cta { padding-block: clamp(40px, 8vw, 96px) clamp(80px, 10vw, 128px); }
+  .cta { padding-block: clamp(72px, 9vw, 128px); border-top: 1px solid var(--hair); }
   .box {
-    position: relative; overflow: hidden; display: grid; justify-items: center; gap: 22px; text-align: center;
-    padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 48px);
-    border-radius: clamp(28px, 4vw, 48px);
-    background:
-      radial-gradient(70% 90% at 50% 0%, color-mix(in oklab, var(--violet) 22%, transparent), transparent 70%),
-      var(--card);
-    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-md);
-    isolation: isolate;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px clamp(32px, 6vw, 96px); align-items: end;
+    padding: clamp(28px, 5vw, 64px); border-radius: var(--r-panel);
+    background: var(--ink); color: var(--on-ink);
   }
-  .box::before {
-    content: ''; position: absolute; inset: 0; z-index: -1;
-    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(60% 70% at 50% 0%, #000, transparent);
-    -webkit-mask-image: radial-gradient(60% 70% at 50% 0%, #000, transparent);
-  }
-  .mark :global(svg) { border-radius: 22px; box-shadow: 0 20px 40px -12px rgb(66 44 216 / 0.6); transform: rotate(-6deg); transition: transform 600ms var(--ease-out); }
-  .box.in .mark :global(svg) { transform: rotate(0deg); }
-  .lede { margin-bottom: 10px; max-width: 46ch; }
+  .copy { display: grid; gap: 20px; justify-items: start; }
+  .copy :global(svg) { border-radius: 14px; box-shadow: 0 0 0 1px color-mix(in oklab, var(--on-ink) 18%, transparent); }
+  .box .lede { color: color-mix(in oklab, var(--on-ink) 72%, var(--ink)); max-width: 44ch; }
+  .box .mark { color: var(--accent); }
+  .get { display: grid; gap: 12px; justify-items: start; }
+  .get :global(.play) { background: var(--on-ink); color: var(--ink); }
+  .get .btn-line { color: var(--on-ink); border-color: color-mix(in oklab, var(--on-ink) 30%, transparent); height: 56px; }
+  @media (hover: hover) and (pointer: fine) { .get .btn-line:hover { border-color: var(--on-ink); } }
+  .note { font-size: 13px; color: color-mix(in oklab, var(--on-ink) 60%, var(--ink)); }
+  @media (prefers-color-scheme: dark) { .box .mark { color: #c4421a; } }
+  @media (max-width: 860px) { .box { grid-template-columns: 1fr; } }
 </style>
