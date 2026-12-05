@@ -2,17 +2,16 @@
 import { faqs } from '../data';
 import { CONTACT_EMAIL } from '../consts';
 ---
-<section id="faq" class="section faq" aria-labelledby="faq-title">
+<section id="faq" class="section" aria-labelledby="faq-title">
   <div class="container grid">
-    <header class="section-head">
-      <p class="eyebrow reveal">FAQ</p>
-      <h2 id="faq-title" class="h-section reveal" style="--i:1">Questions, <span class="serif">answered.</span></h2>
-      <p class="lede reveal" style="--i:2">Something else? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and the person who builds the app will reply.</p>
-    </header>
+    <div class="head">
+      <h2 id="faq-title" class="h-section rule">Questions, <span class="mark">answered</span></h2>
+      <p class="lede">Something else? Email <a class="link-u" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and the person who builds the app will reply.</p>
+    </div>
     <div class="list">
       {faqs.map((f, i) => (
-        <details class="reveal" style={`--i:${Math.min(i, 4)}`} name="faq">
-          <summary><h3>{f.q}</h3><span class="chev" aria-hidden="true"></span></summary>
+        <details name="faq">
+          <summary><span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{f.q}</h3><span class="sign" aria-hidden="true"></span></summary>
           <p>{f.a}</p>
         </details>
       ))}
@@ -22,35 +21,37 @@ import { CONTACT_EMAIL } from '../consts';
 
 <style>
   .grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
-  .section-head { position: sticky; top: 104px; margin-bottom: 0; }
-  .lede a { color: var(--violet-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  .list { border-top: 1px solid var(--line); }
-  details { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+  .head { position: sticky; top: 104px; display: grid; gap: 18px; }
+  .lede a { color: var(--ink); }
+  .list { border-top: 1px solid var(--ink); }
+  details { border-bottom: 1px solid var(--hair); interpolate-size: allow-keywords; }
   summary {
-    display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    padding: 22px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+    display: grid; grid-template-columns: 36px 1fr 20px; align-items: baseline; gap: 12px;
+    padding: 20px 0; min-height: 44px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
   }
   summary::-webkit-details-marker { display: none; }
-  h3 { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.35; transition: color 160ms ease; }
-  @media (hover: hover) and (pointer: fine) { summary:hover h3 { color: var(--violet-deep); } }
-  .chev { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--paper-2); transition: background-color 200ms ease, transform 300ms var(--ease-out); }
-  .chev::before, .chev::after {
-    content: ''; position: absolute; top: 50%; left: 50%; width: 12px; height: 1.8px; border-radius: 2px; background: var(--ink);
-    transform: translate(-50%, -50%); transition: transform 300ms var(--ease-out);
+  .n { font-size: 13px; color: var(--ink-3); }
+  h3 { font-size: 16px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.4; transition: color 160ms ease; }
+  @media (hover: hover) and (pointer: fine) { summary:hover h3 { color: var(--accent-ink); } }
+  .sign { position: relative; align-self: center; width: 14px; height: 14px; justify-self: end; }
+  .sign::before, .sign::after {
+    content: ''; position: absolute; top: 50%; left: 0; width: 14px; height: 1.5px; background: var(--ink);
+    transform: translateY(-50%); transition: transform 240ms var(--ease-out);
   }
-  .chev::after { transform: translate(-50%, -50%) rotate(90deg); }
-  details[open] .chev { background: var(--violet-wash); transform: rotate(180deg); }
-  details[open] .chev::after { transform: translate(-50%, -50%) rotate(0deg); }
-  details p { padding: 0 48px 24px 0; color: var(--ink-2); line-height: 1.65; text-wrap: pretty; }
+  .sign::after { transform: translateY(-50%) rotate(90deg); }
+  details[open] .sign::after { transform: translateY(-50%) rotate(0deg); }
+  details[open] .n { color: var(--accent-ink); }
+  details p { padding: 0 32px 22px 48px; font-size: 14.5px; color: var(--ink-2); line-height: 1.65; text-wrap: pretty; }
   details::details-content {
     block-size: 0; overflow: clip; opacity: 0;
-    transition: block-size 320ms var(--ease-out), opacity 240ms ease, content-visibility 320ms allow-discrete;
+    transition: block-size 300ms var(--ease-out), opacity 220ms ease, content-visibility 300ms allow-discrete;
   }
   details[open]::details-content { block-size: auto; opacity: 1; }
   @media (prefers-reduced-motion: reduce) { details::details-content { transition: opacity 200ms ease, content-visibility 200ms allow-discrete; } }
   @media (max-width: 900px) {
     .grid { grid-template-columns: 1fr; }
-    .section-head { position: static; margin-bottom: 32px; }
-    details p { padding-right: 0; }
+    .head { position: static; }
+    summary { grid-template-columns: 28px 1fr 16px; }
+    details p { padding: 0 0 22px 40px; }
   }
 </style>
