@@ -1,126 +1,91 @@
 ---
 import Phone from './Phone.astro';
-import Icon from './Icon.astro';
-import { pdfTools } from '../data';
-import pDoc from '../assets/screens/phone-formatting.png';
-import pDoc2 from '../assets/screens/phone-document.png';
+import pDoc from '../assets/screens/phone-document.png';
+import pFormat from '../assets/screens/phone-formatting.png';
 import pSheet from '../assets/screens/phone-sheet.png';
-import pCharts from '../assets/screens/phone-charts.png';
 import pSlides from '../assets/screens/phone-slides.png';
-import pTemplates from '../assets/screens/phone-templates.png';
 import pPdf from '../assets/screens/phone-pdf-tools.png';
 
 const tabs = [
   {
-    id: 'docs', label: 'Documents', short: 'Docs', k: 'doc', icon: 'doc',
-    title: 'Write like you’re at a desk.',
-    body: 'A real rich-text editor for Word and OpenDocument files, with the formatting you’d expect from a desktop and none of the clutter.',
+    id: 'docs', label: 'Documents', k: 'doc',
+    title: 'Word files that look right',
+    body: 'A real editor for DOCX, DOC, ODT, RTF, Markdown and text, laid out like the printed page.',
     points: [
-      'Fonts, sizes, colours, highlight, super- and subscript',
-      'Headings, lists, tables, pictures, links and a table of contents',
-      'Headers, footers, footnotes, comments and tracked changes',
-      'Page setup, word count, find & replace, outline, export to PDF',
+      'Styles, fonts, colours, multi-level lists, tables and pictures',
+      'Headers, footers, footnotes, comments and a table of contents',
+      'Mail merge, watermarks, newspaper columns, different first page',
+      'Track changes, spell check, find and replace, read aloud',
     ],
     shots: [
-      { src: pDoc, alt: 'Formatting toolbar in the Voffice document editor with fonts, text colour and highlight' },
-      { src: pDoc2, alt: 'A .docx report open in Voffice with headings, lists and a table' },
+      { src: pDoc, alt: 'report.docx open in Voffice with a heading, lists, a table and a picture' },
+      { src: pFormat, alt: 'The Voffice formatting toolbar with font, size, text colour and highlight' },
     ],
   },
   {
-    id: 'sheets', label: 'Spreadsheets', short: 'Sheets', k: 'sheet', icon: 'sheet',
-    title: 'Real formulas. Real charts.',
-    body: 'A fast grid with a formula bar and about 80 functions, from SUM to lookups, conditional sums, text, dates and statistics.',
+    id: 'sheets', label: 'Sheets', k: 'sheet',
+    title: 'Spreadsheets with real formulas',
+    body: 'XLSX, XLS, ODS and CSV with a formula bar and the functions people actually use, from SUM to lookups.',
     points: [
-      'Formula bar, references between sheets and a date format',
-      'Sort, filter, merge cells and freeze rows or columns',
-      'Column, bar, line, area, pie and doughnut charts',
-      'Charts save into Excel and LibreOffice files',
+      'References across sheets, dates, sort, filter and freeze panes',
+      'Conditional formatting and drop-down data validation',
+      'Column, bar, line, area and pie charts that save into Excel',
+      'Keyboard ranges, copy and paste with other spreadsheet apps',
     ],
-    shots: [
-      { src: pSheet, alt: 'sales.xlsx in the Voffice spreadsheet editor with a formula bar and formatting toolbar' },
-      { src: pCharts, alt: 'Column, line, pie and bar charts built from spreadsheet data in Voffice' },
-    ],
+    shots: [{ src: pSheet, alt: 'sales.xlsx in the Voffice spreadsheet editor with a formula bar' }],
   },
   {
-    id: 'slides', label: 'Presentations', short: 'Slides', k: 'slide', icon: 'slide',
-    title: 'Build it, then present it.',
-    body: 'Edit PowerPoint and Impress decks on the slide itself, then present full screen with notes and a timer.',
+    id: 'slides', label: 'Slides', k: 'slide',
+    title: 'Slides you can edit and present',
+    body: 'PPTX, PPT and ODP decks, edited on the slide itself and presented with your notes in view.',
     points: [
-      'New slides from layouts; text boxes, pictures and shapes you drag and resize',
-      'Backgrounds, speaker notes and slide transitions',
-      'Presenter view with the next slide, notes and a timer',
-      'Build a deck from an outline or a template, export to PDF',
+      'Layouts, text boxes, pictures, shapes and tables',
+      'Entrance effects, transitions, backgrounds and slide numbers',
+      'Presenter view with notes, the next slide and a timer',
+      'Pen, laser pointer, black or white screen and a slide grid',
     ],
-    shots: [
-      { src: pSlides, alt: 'launch.pptx in Voffice showing a slide list with text, pictures, shapes and a chart' },
-      { src: pTemplates, alt: 'The Voffice template gallery with résumé, letter and meeting notes templates' },
-    ],
+    shots: [{ src: pSlides, alt: 'launch.pptx in Voffice showing slides with text, a picture, shapes and a chart' }],
   },
   {
-    id: 'pdf', label: 'PDF tools', short: 'PDF', k: 'pdf', icon: 'pdf',
-    title: 'Every PDF tool, in your pocket.',
+    id: 'pdf', label: 'PDF', k: 'pdf',
+    title: 'A full PDF workshop',
     body: 'Read, sign and rework PDFs without uploading them to a website. Password-protected files open too.',
-    points: [] as string[],
-    shots: [{ src: pPdf, alt: 'The Voffice tools screen: scan to PDF, organize, merge, split, extract, delete and rotate pages' }],
+    points: [
+      'Search, thumbnails, bookmarks and sticky-note comments',
+      'Organize, merge, split, crop and rotate pages',
+      'Sign, fill forms, redact by search, add a watermark',
+      'PDF to Word, PDF to Excel, and compare two PDFs',
+    ],
+    shots: [{ src: pPdf, alt: 'The Voffice Tools screen with Scan to PDF, organize, merge, split and crop pages' }],
   },
 ] as const;
 ---
-<section id="features" class="section features" aria-labelledby="features-title">
+<section id="features" class="section" aria-labelledby="features-title">
   <div class="container">
-    <header class="section-head center">
-      <p class="eyebrow reveal">Four apps in one</p>
-      <h2 id="features-title" class="h-section reveal" style="--i:1">
-        Everything you open at work. <span class="serif">Nothing you don’t need.</span>
-      </h2>
-    </header>
+    <div class="head">
+      <h2 id="features-title" class="h-section rule">Four editors, <span class="mark">one app</span></h2>
+      <p class="lede">Everything you get sent at work opens here, edits here and saves back in the format it came in.</p>
+    </div>
 
-    <div class="tabs reveal" style="--i:2" data-tabs>
-      <div class="tablist" role="tablist" aria-label="Voffice editors">
-        <span class="indicator" aria-hidden="true" data-indicator></span>
+    <div class="tabs" data-tabs>
+      <div class="seg" role="tablist" aria-label="Voffice editors">
         {tabs.map((t, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={`tab-${t.id}`}
-            aria-controls={`panel-${t.id}`}
-            aria-selected={i === 0 ? 'true' : 'false'}
-            tabindex={i === 0 ? 0 : -1}
-            class={`k-${t.k}`}
-          >
-            <Icon name={t.icon} size={18} />
-            <span class="full">{t.label}</span><span class="short" aria-hidden="true">{t.short}</span>
+          <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class={`k-${t.k}`}>
+            <span class="dot" aria-hidden="true"></span>{t.label}
           </button>
         ))}
       </div>
 
       {tabs.map((t, i) => (
-        <div
-          class={`panel k-${t.k}`}
-          role="tabpanel"
-          id={`panel-${t.id}`}
-          aria-labelledby={`tab-${t.id}`}
-          data-active={i === 0 ? 'true' : 'false'}
-          tabindex="0"
-        >
+        <div class="panel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} data-active={i === 0 ? 'true' : 'false'} tabindex="0">
           <div class="copy">
-            <span class="badge"><Icon name={t.icon} size={22} /></span>
-            <h3>{t.title}</h3>
+            <h3 class="h-sub">{t.title}</h3>
             <p class="lede">{t.body}</p>
-            {t.points.length > 0 && (
-              <ul role="list" class="points">
-                {t.points.map((p) => <li><Icon name="check" size={18} /><span>{p}</span></li>)}
-              </ul>
-            )}
-            {t.id === 'pdf' && (
-              <ul role="list" class="tools">
-                {pdfTools.map((tool) => <li>{tool}</li>)}
-              </ul>
-            )}
+            <ul role="list" class="points">{t.points.map((p) => <li>{p}</li>)}</ul>
           </div>
-          <div class:list={['shots', t.shots.length === 1 && 'single']}>
-            {t.shots.map((s, j) => (
-              <Phone src={s.src} alt={s.alt} class={j === 0 ? 's1' : 's2'} sizes="(max-width: 900px) 50vw, 300px" />
-            ))}
+          <div class:list={['shots', t.shots.length === 1 && 'one']}>
+            {t.shots.map((s, j) => <Phone src={s.src} alt={s.alt} class={j === 0 ? 's1' : 's2'} sizes="(max-width: 900px) 46vw, 280px" />)}
           </div>
         </div>
       ))}
@@ -129,77 +94,59 @@ const tabs = [
 </section>
 
 <style>
-  .tabs { display: grid; gap: clamp(32px, 5vw, 56px); }
-  .tablist {
-    position: relative; display: inline-flex; justify-self: center; gap: 2px; padding: 5px;
-    border-radius: 999px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line);
-    max-width: 100%; overflow-x: auto; scrollbar-width: none;
-  }
-  .tablist::-webkit-scrollbar { display: none; }
-  .indicator {
-    position: absolute; top: 5px; left: 0; height: calc(100% - 10px); width: var(--w, 0);
-    transform: translateX(var(--x, 0)); border-radius: 999px;
-    background: var(--card); box-shadow: var(--shadow-md);
-    transition: transform 380ms var(--ease-out), width 380ms var(--ease-out);
-  }
-  .indicator.no-anim { transition: none; }
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: 48px; }
+  .head .lede { justify-self: end; max-width: 44ch; }
+
+  /* Connected box segments, as the app's ConnectedChoice in the Paper look */
+  .seg { display: flex; gap: 2px; margin-bottom: 24px; overflow-x: auto; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
   [role='tab'] {
-    position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px;
-    height: 44px; padding-inline: 18px; border: 0; border-radius: 999px; background: transparent;
-    font-size: 15px; font-weight: 620; color: var(--ink-3); cursor: pointer; white-space: nowrap;
-    transition: color 200ms ease, transform 160ms var(--ease-out);
+    flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    height: 48px; padding-inline: 16px; border: 1px solid var(--hair); border-radius: 2px;
+    background: var(--sheet); font-size: 14px; color: var(--ink-2); cursor: pointer; white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms var(--ease-out);
     -webkit-tap-highlight-color: transparent;
   }
-  [role='tab']:active { transform: scale(0.97); }
-  [role='tab'] :global(svg) { transition: color 200ms ease; }
-  [role='tab'][aria-selected='true'] { color: var(--ink); }
-  [role='tab'][aria-selected='true'] :global(svg) { color: var(--c); }
-  @media (hover: hover) and (pointer: fine) { [role='tab']:hover { color: var(--ink); } }
-  :global(html:not(.js)) .indicator { display: none; }
-  [role='tab'] .short { display: none; }
+  [role='tab']:first-child { border-radius: 6px 2px 2px 6px; }
+  [role='tab']:last-child { border-radius: 2px 6px 6px 2px; }
+  [role='tab']:active { transform: scale(0.98); }
+  [role='tab'][aria-selected='true'] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+  @media (hover: hover) and (pointer: fine) { [role='tab'][aria-selected='false']:hover { border-color: var(--hair-2); color: var(--ink); } }
 
   .panel {
-    display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 96px);
-    padding: clamp(28px, 5vw, 64px); border-radius: clamp(28px, 4vw, 44px);
-    background: linear-gradient(180deg, var(--w), color-mix(in oklab, var(--w) 35%, var(--paper)));
-    box-shadow: inset 0 0 0 1px var(--line);
-    overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center;
+    padding: clamp(24px, 4vw, 56px); padding-bottom: 0;
+    border: 1px solid var(--hair); border-radius: var(--r-card); background: var(--sheet); overflow: hidden;
   }
-  .panel:focus-visible { outline-offset: 6px; border-radius: 44px; }
   :global(.js) .panel[data-active='false'] { display: none; }
-  :global(.js) .panel[data-active='true'] { animation: panel-in 420ms var(--ease-out); }
-  @keyframes panel-in { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
-  :global(html:not(.js)) .panel + .panel { margin-top: 24px; }
+  :global(.js) .panel[data-active='true'] .copy { animation: swap 360ms var(--ease-out); }
+  :global(.js) .panel[data-active='true'] .shots { animation: swap-up 480ms var(--ease-out); }
+  @keyframes swap { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes swap-up { from { opacity: 0; transform: translateY(24px); } }
+  :global(html:not(.js)) .panel + .panel { margin-top: 16px; }
 
-  .badge { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--card); color: var(--c); box-shadow: var(--shadow-sm); margin-bottom: 24px; }
-  h3 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 740; margin-bottom: 16px; text-wrap: balance; }
-  .points { display: grid; gap: 12px; margin: 28px 0 0; }
-  .points li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; color: var(--ink-2); line-height: 1.45; }
-  .points :global(svg) { color: var(--c); margin-top: 1px; }
-  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; }
-  .tools li {
-    padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 600;
-    background: var(--card); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line);
-  }
+  .copy { display: grid; gap: 16px; align-self: center; padding-bottom: clamp(24px, 4vw, 56px); }
+  .copy .h-sub { font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -0.035em; }
+  .points { margin: 8px 0 0; border-top: 1px solid var(--hair); }
+  .points li { padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: 14.5px; color: var(--ink-2); }
 
-  .shots { position: relative; height: clamp(440px, 46vw, 600px); }
-  .shots :global(.phone) { position: absolute; width: clamp(200px, 21vw, 270px); }
-  .shots :global(.s1) { left: 4%; top: 0; z-index: 2; }
-  .shots :global(.s2) { right: 2%; top: 14%; transform: rotate(5deg); }
-  .shots.single :global(.s1) { left: 50%; transform: translateX(-50%); }
+  .shots { position: relative; align-self: end; height: clamp(380px, 38vw, 500px); }
+  .shots :global(.phone) { position: absolute; width: clamp(190px, 19vw, 250px); top: 0; }
+  .shots :global(.s1) { left: 6%; z-index: 1; }
+  .shots :global(.s2) { right: 4%; top: 10%; }
+  .shots.one :global(.s1) { left: 50%; transform: translateX(-50%); }
+  .shots :global(.phone) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 
   @media (max-width: 900px) {
+    .head { grid-template-columns: 1fr; }
+    .head .lede { justify-self: start; }
     .panel { grid-template-columns: 1fr; }
-    .shots { height: auto; aspect-ratio: 1 / 1.05; max-width: 460px; width: 100%; margin-inline: auto; margin-bottom: -18%; }
-    .shots :global(.phone) { width: 50%; }
-    .shots.single :global(.s1) { width: 54%; }
-    .tablist { justify-self: stretch; }
-    [role='tab'] { flex: 1 0 auto; justify-content: center; padding-inline: 14px; }
+    .copy { padding-bottom: 0; }
+    .shots { height: auto; aspect-ratio: 1 / 0.9; }
+    .shots :global(.phone) { width: 46%; }
   }
-  @media (max-width: 560px) {
-    [role='tab'] .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    [role='tab'] .short { display: inline; }
-    [role='tab'] :global(svg) { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .panel[data-active='true'] .copy, :global(.js) .panel[data-active='true'] .shots { animation: none; }
   }
 </style>
 
@@ -207,15 +154,6 @@ const tabs = [
   for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
-    const ind = root.querySelector<HTMLElement>('[data-indicator]')!;
-    const list = root.querySelector<HTMLElement>('[role="tablist"]')!;
-
-    const place = (tab: HTMLElement, animate = true) => {
-      ind.classList.toggle('no-anim', !animate);
-      ind.style.setProperty('--x', `${tab.offsetLeft}px`);
-      ind.style.setProperty('--w', `${tab.offsetWidth}px`);
-    };
-
     const select = (i: number, focus = false) => {
       tabs.forEach((t, j) => {
         const on = i === j;
@@ -223,11 +161,8 @@ const tabs = [
         t.tabIndex = on ? 0 : -1;
         panels[j].dataset.active = String(on);
       });
-      place(tabs[i]);
       if (focus) tabs[i].focus();
-      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
     };
-
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => select(i));
       t.addEventListener('keydown', (e) => {
@@ -236,10 +171,5 @@ const tabs = [
         if (e.key in map) { e.preventDefault(); select(map[e.key], true); }
       });
     });
-
-    const current = () => tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0];
-    requestAnimationFrame(() => place(current(), false));
-    new ResizeObserver(() => place(current(), false)).observe(list);
-    document.fonts?.ready.then(() => place(current(), false));
   }
 </script>
