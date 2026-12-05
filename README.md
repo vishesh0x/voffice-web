@@ -35,7 +35,15 @@ is served for unknown paths.
 - `src/components/`: one file per section; `src/data.ts` holds formats, PDF tools and FAQ copy
 - `src/assets/screens/`: app screens cropped from the Play Store screenshots; Astro converts them to AVIF/WebP
   at several widths at build time
-- `public/og.png`: 1200×630 social card; `public/favicon.svg` and PNG icons come from the app's launcher icon
+- `src/pages/changelog.astro`: release notes, copied from the app's `fastlane/metadata/android/en-US/changelogs`
+- `public/og.png`: 1200×630 social card; `public/favicon.svg` and PNG icons come from the app's 2.0 launcher icon
 
-Fonts (Plus Jakarta Sans, the app's typeface, and Instrument Serif) are self-hosted through Fontsource, so the
-site makes no third-party requests.
+## Design
+
+The site follows the app's 2.0 "Paper & Ink" look (`DESIGN.md` in the app repo): warm paper `#F7F5F0`, ink
+`#1A1917`, one vermilion accent `#C4421A`, hairlines instead of shadows, box-shaped controls, and a muted ink per
+file type. Tokens live at the top of `src/styles/global.css`, with a dark set under `prefers-color-scheme`.
+
+Everything is set in Paper Mono, the app's own font (SIL Open Font License, see `src/assets/fonts/`), self-hosted
+so the site makes no third-party requests. Motion is kept to the hero's entrance and one moment: the internet
+permission being struck out of the manifest in the privacy section. Both respect `prefers-reduced-motion`.
