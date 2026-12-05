@@ -32,7 +32,7 @@ const items = [
 
     <div class="pair">
       <div class="merge">
-        <Phone src={merge} alt="The Voffice mail merge sheet: a people.csv data source, merge fields Name, City and Phone, and a record preview" sizes="(max-width: 900px) 56vw, 260px" />
+        <Phone src={merge} alt="The Voffice mail merge sheet: a people.csv data source, merge fields Name, City and Phone, and a record preview" sizes="(max-width: 900px) min(calc(56vw - 18px), 280px), 280px" />
       </div>
       <div class="merge-copy">
         <h3 class="h-sub">Mail merge from a sheet</h3>
@@ -70,7 +70,7 @@ const items = [
   @media (max-width: 900px) {
     .lead, .pair { grid-template-columns: 1fr; }
     .merge { order: 2; }
-    .merge :global(.phone) { width: 56%; }
+    .merge :global(.phone) { width: min(56%, 280px); }
   }
   @media (max-width: 600px) { .ledger { grid-template-columns: 1fr; } }
 </style>

@@ -85,7 +85,7 @@ const tabs = [
             <ul role="list" class="points">{t.points.map((p) => <li>{p}</li>)}</ul>
           </div>
           <div class:list={['shots', t.shots.length === 1 && 'one']}>
-            {t.shots.map((s, j) => <Phone src={s.src} alt={s.alt} class={j === 0 ? 's1' : 's2'} sizes="(max-width: 900px) 46vw, 280px" />)}
+            {t.shots.map((s, j) => <Phone src={s.src} alt={s.alt} class={j === 0 ? 's1' : 's2'} sizes={t.shots.length === 1 ? '(max-width: 900px) min(calc(62vw - 50px), 280px), clamp(190px, 19vw, 250px)' : '(max-width: 900px) min(calc(46vw - 37px), 240px), clamp(190px, 19vw, 250px)'} />)}
           </div>
         </div>
       ))}
@@ -141,9 +141,13 @@ const tabs = [
     .head { grid-template-columns: 1fr; }
     .head .lede { justify-self: start; }
     .panel { grid-template-columns: 1fr; }
+    .panel { padding-bottom: clamp(24px, 4vw, 56px); }
     .copy { padding-bottom: 0; }
-    .shots { height: auto; aspect-ratio: 1 / 0.9; }
-    .shots :global(.phone) { width: 46%; }
+    /* Small screens: whole phones side by side, nothing cut off */
+    .shots { height: auto; display: flex; justify-content: center; gap: 12px; }
+    .shots :global(.phone), .shots.one :global(.s1) { position: relative; inset: auto; transform: none; width: min(46%, 240px); }
+    .shots :global(.phone) { border-bottom-left-radius: var(--r); border-bottom-right-radius: var(--r); }
+    .shots.one :global(.s1) { width: min(62%, 280px); }
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.js) .panel[data-active='true'] .copy, :global(.js) .panel[data-active='true'] .shots { animation: none; }

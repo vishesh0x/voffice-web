@@ -11,7 +11,7 @@ const steps = [
 <section id="scanner" class="section" aria-labelledby="scan-title">
   <div class="container grid">
     <div class="shot">
-      <Phone src={scans} alt="The Voffice Scans screen with Scan to PDF, New scan and Import buttons and recent scans of a receipt and a lease" sizes="(max-width: 900px) 60vw, 300px" />
+      <Phone src={scans} alt="The Voffice Scans screen with Scan to PDF, New scan and Import buttons and recent scans of a receipt and a lease" sizes="(max-width: 900px) min(calc(62vw - 20px), 300px), 300px" />
     </div>
     <div class="copy">
       <h2 id="scan-title" class="h-section rule">Scan paper into <span class="mark">searchable PDFs</span></h2>
@@ -39,6 +39,6 @@ const steps = [
   @media (max-width: 900px) {
     .grid { grid-template-columns: 1fr; }
     .shot { order: 2; }
-    .shot :global(.phone) { width: 62%; }
+    .shot :global(.phone) { width: min(62%, 300px); }
   }
 </style>
