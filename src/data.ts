@@ -8,11 +8,34 @@ export const formats = [
   { family: 'Images', k: 'img', open: ['.jpg', '.png', '.webp', '.heic'], save: ['.pdf'] },
 ] as const;
 
-export const pdfTools = [
-  'Organize pages', 'Merge', 'Split', 'Extract pages', 'Delete pages', 'Rotate',
-  'Draw & sign', 'Fill forms', 'Redact', 'Watermark', 'Page numbers',
-  'Compress', 'Protect', 'Unlock', 'PDF to images', 'Images to PDF', 'Extract text',
-];
+export const pdfToolGroups = [
+  {
+    name: 'Organize',
+    tools: [
+      ['Organize pages', 'reorder, add blanks'], ['Merge', 'many files into one'], ['Split', 'by range or page'],
+      ['Extract pages', 'keep only some'], ['Insert pages', 'from another PDF'], ['Delete pages', 'remove what you don’t need'],
+      ['Rotate', 'every page or one'], ['Crop pages', 'trim the margins'],
+    ],
+  },
+  {
+    name: 'Edit and protect',
+    tools: [
+      ['Draw and sign', 'ink, shapes, text, signature'], ['Fill forms', 'in any script, then flatten'], ['Redact', 'by hand or by search'],
+      ['Watermark', 'text across every page'], ['Page numbers', '1, 2, 3 or i, ii, iii'], ['Protect', 'add a password'],
+      ['Unlock', 'remove a password'], ['Properties', 'title, author, keywords'], ['Bookmarks and notes', 'add and edit'],
+    ],
+  },
+  {
+    name: 'Convert and compare',
+    tools: [
+      ['PDF to Word', 'editable .docx'], ['PDF to Excel', 'tables to .xlsx'], ['PDF to images', 'one picture per page'],
+      ['Images to PDF', 'photos into one file'], ['Extract text', 'plain text out'], ['Compress', 'smaller, text kept'],
+      ['Compare PDFs', 'what changed between two'],
+    ],
+  },
+] as const;
+
+export const pdfToolCount = pdfToolGroups.reduce((n, g) => n + g.tools.length, 0);
 
 export const faqs = [
   {
@@ -25,11 +48,11 @@ export const faqs = [
   },
   {
     q: 'Can I edit Word, Excel and PowerPoint files on Android with Voffice?',
-    a: 'Yes. Voffice opens and edits .docx, .xlsx and .pptx, as well as the older .doc, .xls and .ppt formats and LibreOffice / OpenDocument files (.odt, .ods, .odp). Edits are saved back in the same modern format, so the files keep working in Microsoft Office, Google Docs and LibreOffice.',
+    a: 'Yes. Voffice opens and edits .docx, .xlsx and .pptx, the older .doc, .xls and .ppt formats, and LibreOffice / OpenDocument files, flat ones included (.odt, .ods, .odp, .fodt, .fods, .fodp). Edits are saved back in the same modern format, so the files keep working in Microsoft Office, Google Docs and LibreOffice.',
   },
   {
     q: 'What can I do with PDFs?',
-    a: 'Read with search, bookmarks and thumbnails; organize, merge, split, extract, delete and rotate pages; draw and sign; fill forms; redact; add watermarks and page numbers; compress; protect with a password or unlock; convert PDFs to images and images to PDF; and extract text.',
+    a: 'Read with search, thumbnails, bookmarks and sticky-note comments; organize, merge, split, extract, insert, delete, rotate and crop pages; draw and sign; fill and flatten forms; redact, also by search; add watermarks and page numbers; compress; protect or unlock; edit document properties; convert PDF to Word, Excel or images and images to PDF; and compare two PDFs.',
   },
   {
     q: 'How does the document scanner work?',
