@@ -1,34 +1,27 @@
 ---
 import PlayLogo from './PlayLogo.astro';
 import { PLAY_URL } from '../consts';
-interface Props { size?: 'md' | 'lg'; id?: string }
-const { size = 'lg', id } = Astro.props;
+interface Props { id?: string; class?: string }
+const { id, class: cls } = Astro.props;
 ---
-<a class:list={['play', size]} href={PLAY_URL} id={id} rel="noopener" data-cta="play">
-  <PlayLogo size={size === 'lg' ? 26 : 20} />
-  <span class="label">
-    <span class="small">Get it on</span>
-    <span class="big">Google Play</span>
-  </span>
+<a class:list={['play', cls]} href={PLAY_URL} id={id} rel="noopener" data-cta="play">
+  <PlayLogo size={22} />
+  <span class="label"><span class="small">Get it on</span><span class="big">Google Play</span></span>
 </a>
 
 <style>
   .play {
     display: inline-flex; align-items: center; gap: 12px;
-    height: 60px; padding: 0 24px 0 20px; border-radius: 16px;
-    background: #0b0a10; color: #fff;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 30px -10px rgb(47 26 176 / 0.55);
-    transition: transform 160ms var(--ease-out), box-shadow 240ms ease;
+    height: 56px; padding: 0 20px 0 16px; border-radius: var(--r-control);
+    background: #1a1917; color: #f7f5f0;
+    border: 1px solid #1a1917;
+    transition: transform 140ms var(--ease-out), border-radius 140ms var(--ease-out), background-color 160ms ease;
     -webkit-tap-highlight-color: transparent;
   }
-  .play:active { transform: scale(0.97); }
-  @media (hover: hover) and (pointer: fine) {
-    .play:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22), 0 1px 2px rgb(0 0 0 / 0.2), 0 16px 40px -10px rgb(91 76 240 / 0.7); }
-  }
-  .label { display: grid; line-height: 1.05; text-align: left; }
-  .small { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.78; }
-  .big { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
-  .md { height: 44px; padding: 0 16px 0 14px; border-radius: 13px; gap: 9px; }
-  .md .small { font-size: 9px; }
-  .md .big { font-size: 16px; }
+  .play:active { transform: scale(0.97); border-radius: 3px; }
+  @media (hover: hover) and (pointer: fine) { .play:hover { background: #2f2d29; } }
+  @media (prefers-color-scheme: dark) { .play { border-color: var(--hair-2); } }
+  .label { display: grid; line-height: 1.1; text-align: left; }
+  .small { font-size: 11px; font-weight: 400; opacity: 0.75; }
+  .big { font-size: 18px; font-weight: 500; letter-spacing: -0.03em; }
 </style>

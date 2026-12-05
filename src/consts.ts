@@ -7,8 +7,9 @@ export const PLAY_URL = `https://play.google.com/store/apps/details?id=${APP_ID}
 export const GITHUB_URL = 'https://github.com/vishesh0x/voffice';
 export const AUTHOR = 'Vishesh Raghuvanshi';
 export const CONTACT_EMAIL = 'mail@visheshraghuvanshi.in';
-export const APP_VERSION = '1.1.1';
+export const APP_VERSION = '2.0.0';
+export const RELEASES_URL = `${'https://github.com/vishesh0x/voffice'}/releases/latest`;
 
-export const TITLE = 'Voffice: Offline Docs, Sheets, Slides & PDF Editor for Android';
+export const TITLE = 'Voffice: Offline Word, Excel, PowerPoint & PDF Editor for Android';
 export const DESCRIPTION =
-  'Voffice is a free, private office suite for Android. Edit Word, Excel, PowerPoint and PDF files, scan to searchable PDF and use 20+ PDF tools, all offline. No internet permission, no ads, no account.';
+  'Voffice is a free, private office suite for Android. Edit Word, Excel, PowerPoint and PDF files, mail merge, track changes, convert PDF to Word and scan to searchable PDF, all offline. No internet permission, no ads, no account.';
