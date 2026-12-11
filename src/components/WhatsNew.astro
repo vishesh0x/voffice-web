@@ -1,76 +1,108 @@
 ---
-import { Picture } from 'astro:assets';
-import Phone from './Phone.astro';
-import track from '../assets/screens/detail-track-changes.png';
-import merge from '../assets/screens/phone-mail-merge.png';
-
-const items = [
-  { k: 'doc', t: 'Spell check', d: 'Mistakes underlined as you type, and a Spelling pane to go through them.' },
-  { k: 'doc', t: 'Watermarks and columns', d: 'Draft or Confidential across every page, newspaper columns, a different first page.' },
-  { k: 'pdf', t: 'PDF to Word and Excel', d: 'Turn a PDF back into an editable document or a spreadsheet, on the phone.' },
-  { k: 'pdf', t: 'Compare two PDFs', d: 'See what changed between two versions of a contract, page by page.' },
-  { k: 'pdf', t: 'Crop, properties, bookmarks', d: 'Trim margins, edit title and author, add and edit bookmarks and sticky notes.' },
-  { k: 'img', t: 'Flat OpenDocument', d: '.fodt, .fods and .fodp files from LibreOffice open like any other.' },
-];
+// What changed in 2.1 and 2.2 (fastlane changelogs 11 and 12 and the app README).
+// The store screenshots predate 2.2, so the lead feature is drawn as an HTML figure, not shown as a screenshot.
+const groups = [
+  { k: 'pdf', h: 'PDF', items: [
+    ['Select and mark text', 'Long press to select, then copy, highlight, underline or strike through.'],
+    ['Reading view', 'A page’s text reflowed into paragraphs, at the size you choose.'],
+    ['Saved signatures', 'Draw one on a pad or import it. It stays on the device for the next document.'],
+  ] },
+  { k: 'img', h: 'Scanner', items: [
+    ['Book mode', 'A photo of an open book becomes its two pages, cut along the spine.'],
+    ['ID cards and business cards', 'Both sides of a card on one A4 page at real size, or a card read into a new contact.'],
+    ['Whiteboards and batches', 'A whiteboard filter, and auto-capture that waits for the next page.'],
+  ] },
+  { k: 'doc', h: 'Files', items: [
+    ['Tags', 'Tag files, then filter Home by a tag chip.'],
+    ['Trash with Undo', 'Delete moves files to the Trash. Restore them, or delete them for good.'],
+    ['Select many', 'Long press a file, then share, star, tag, merge or delete a group.'],
+  ] },
+  { k: 'sheet', h: 'Everywhere', items: [
+    ['Menus where you work', 'Long press or right-click in a PDF, document, sheet or slide.'],
+    ['Widget and tile', 'Scan, New and Open on the home screen; the scanner in Quick Settings.'],
+    ['App lock', 'Fingerprint, face or screen lock, and no document in recent apps.'],
+  ] },
+] as const;
 ---
 <section id="new" class="section" aria-labelledby="new-title">
   <div class="container">
     <div class="section-head">
-      <h2 id="new-title" class="h-section rule">New in <span class="mark">2.0</span></h2>
-      <p class="lede">The biggest release yet: the office features people asked for most, and a calmer look built like good stationery.</p>
+      <h2 id="new-title" class="h-section rule">New in <span class="mark">2.2</span></h2>
+      <p class="lede">Long press anything, mark up PDFs, and scan books, ID cards and business cards. Text recognition now comes in the app, so it works with no download.</p>
     </div>
 
     <div class="lead">
-      <figure class="detail">
-        <Picture src={track} alt="Voffice on a tablet: a Word document with a tracked insertion and deletion shown inline, and Accept all and Reject all buttons" formats={['avif']} fallbackFormat="webp" widths={[640, 1000, 1500]} sizes="(max-width: 900px) 92vw, 720px" loading="lazy" decoding="async" />
+      <figure class="demo" aria-label="Drawing of a PDF page in Voffice: a selected sentence with two handles and a menu with Copy, Highlight, Underline and Strike">
+        <div class="page" aria-hidden="true">
+          <p class="t">Lease agreement</p>
+          <p>This agreement is made between the landlord and the tenant for the flat described below.</p>
+          <p class="menu-line">
+            <span class="menu"><span>Copy</span><span class="on">Highlight</span><span>Underline</span><span>Strike</span></span>
+            The rent is <span class="sel"><i class="h l"></i>due on the first day of each month<i class="h r"></i></span> and is paid by bank transfer.
+          </p>
+          <p>Either party may end the lease with <span class="hl">two months’ written notice</span>. The deposit is returned within <span class="ul">thirty days</span> of the end of the lease.</p>
+        </div>
       </figure>
       <div class="lead-copy">
-        <h3 class="h-sub">Track changes and comments</h3>
-        <p>Record edits as you type, see them inline, and accept or reject them one by one or all at once. Comments stay in the .docx and .odt, so the other side sees them too.</p>
+        <h3 class="h-sub">Mark up a PDF like paper</h3>
+        <p>Long press a word, drag the handles, then copy the text or mark it with a highlight, underline or strike-through. The marks are saved as standard PDF annotations, so other PDF readers show them too.</p>
+        <p class="muted">Drawing of the feature. Store screenshots for 2.2 are not out yet.</p>
       </div>
     </div>
 
-    <div class="pair">
-      <div class="merge">
-        <Phone src={merge} alt="The Voffice mail merge sheet: a people.csv data source, merge fields Name, City and Phone, and a record preview" sizes="(max-width: 900px) min(calc(56vw - 18px), 280px), 280px" />
-      </div>
-      <div class="merge-copy">
-        <h3 class="h-sub">Mail merge from a sheet</h3>
-        <p>One letter per row from a CSV, Excel or ODS list. Insert fields like <code>Name</code> and <code>City</code>, preview each record, then merge to separate files or one PDF.</p>
-        <ul role="list" class="ledger">
-          {items.map((it) => (
-            <li class={`k-${it.k}`}>
-              <span class="dot" aria-hidden="true"></span>
-              <div><h4>{it.t}</h4><p>{it.d}</p></div>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div class="groups">
+      {groups.map((g) => (
+        <div class={`group k-${g.k}`}>
+          <h3><span class="dot" aria-hidden="true"></span>{g.h}</h3>
+          <ul role="list">
+            {g.items.map(([t, d]) => <li><h4>{t}</h4><p>{d}</p></li>)}
+          </ul>
+        </div>
+      ))}
     </div>
   </div>
 </section>
 
 <style>
-  .lead { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
-  .detail { border: 1px solid var(--hair); border-radius: var(--r-card); overflow: hidden; background: var(--sheet); }
-  .detail :global(img) { width: 100%; height: auto; }
-  .lead-copy, .merge-copy { display: grid; gap: 12px; align-content: start; }
-  .lead-copy p, .merge-copy > p { color: var(--ink-2); font-size: 15px; max-width: 48ch; }
-  code { font-size: 0.92em; padding: 1px 5px; border: 1px solid var(--hair); border-radius: var(--r-paper); background: var(--sheet); }
+  .lead { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .lead-copy { display: grid; gap: 12px; align-content: start; }
+  .lead-copy p { color: var(--ink-2); font-size: 15px; max-width: 48ch; }
+  .lead-copy .muted { color: var(--ink-3); font-size: 13px; }
 
-  .pair { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: clamp(32px, 6vw, 96px); margin-top: clamp(56px, 8vw, 112px); align-items: start; }
-  .merge :global(.phone) { width: min(100%, 280px); margin-inline: auto; }
-
-  .ledger { margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; border-top: 1px solid var(--hair); }
-  .ledger li { display: grid; grid-template-columns: 8px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
-  .ledger .dot { margin-top: 8px; }
-  h4 { font-size: 15px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 4px; }
-  .ledger p { font-size: 13.5px; line-height: 1.55; color: var(--ink-3); }
-
-  @media (max-width: 900px) {
-    .lead, .pair { grid-template-columns: 1fr; }
-    .merge { order: 2; }
-    .merge :global(.phone) { width: min(56%, 280px); }
+  /* A PDF page is white in both themes, as it is in the app */
+  .demo { padding: clamp(20px, 4vw, 48px); border: 1px solid var(--hair); border-radius: var(--r-card); background: var(--paper-2); }
+  .page {
+    max-width: 560px; margin-inline: auto; padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 44px);
+    background: #fff; color: #1a1917; border-radius: 2px; box-shadow: 0 0 0 1px rgb(26 25 23 / 0.08), 0 18px 36px -24px rgb(26 25 23 / 0.35);
+    font-family: Georgia, 'Times New Roman', serif; font-size: clamp(13px, 1.3vw, 15.5px); line-height: 1.75;
   }
-  @media (max-width: 600px) { .ledger { grid-template-columns: 1fr; } }
+  .page p + p { margin-top: 12px; }
+  .page .t { font-size: 1.35em; color: #2b5ba6; margin-bottom: 4px; }
+  .menu-line { position: relative; padding-top: 52px; }
+  .menu {
+    position: absolute; top: 4px; left: 18%; display: flex; gap: 2px; padding: 4px;
+    border-radius: 6px; background: #1a1917; font: 500 12px/1 var(--mono); color: #f7f5f0; white-space: nowrap;
+  }
+  .menu span { padding: 8px 10px; border-radius: 3px; }
+  .menu .on { background: #c4421a; }
+  .sel { position: relative; background: rgb(196 66 26 / 0.18); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .h { position: absolute; bottom: -9px; width: 10px; height: 10px; background: #c4421a; border-radius: 0 50% 50% 50%; }
+  .h.l { left: -9px; transform: rotate(90deg); }
+  .h.r { right: -9px; }
+  .hl { background: #f6e27a; }
+  .ul { text-decoration: underline; text-decoration-color: #2b7148; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  .groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; margin-top: clamp(56px, 8vw, 104px); }
+  .group h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+  .group li { padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  h4 { font-size: 15px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .group p { font-size: 13.5px; line-height: 1.55; color: var(--ink-3); }
+
+  @media (max-width: 1000px) { .groups { grid-template-columns: 1fr 1fr; gap: 40px 28px; } }
+  @media (max-width: 900px) { .lead { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .groups { grid-template-columns: 1fr; }
+    .menu { left: 0; }
+    .menu span { padding: 8px 7px; }
+  }
 </style>
