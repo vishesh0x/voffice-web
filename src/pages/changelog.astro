@@ -4,6 +4,25 @@ import PlayBadge from '../components/PlayBadge.astro';
 
 // From fastlane/metadata/android/en-US/changelogs in vishesh0x/voffice, newest first.
 const releases = [
+  { v: '2.2.0', notes: [
+    'On-device text recognition with Google ML Kit for scans and pictures, with no download',
+    'Long press or right-click in PDF, Word, Sheets and Slides for a menu',
+    'PDF: select and mark text, a reading view, saved signatures',
+    'Scanner: book mode, ID cards, business cards, whiteboard filter',
+    'Home: tags, Trash with Undo, select many files',
+    'Home screen widget, Quick Settings tile and app lock',
+    'Smoother motion and a new icon',
+    'Built for Android API 37.2',
+  ] },
+  { v: '2.1.0', notes: [
+    'Launcher shortcuts: Scan, Create new, Open a file and your recent files',
+    'Home: starred files strip, previews from the first recent file',
+    'A closed file now shrinks back into its card in Recents',
+    'Right-click or long press opens the file menu on every file',
+    'Scanner: Reset crop no longer crashes; a searchable PDF still saves when text recognition fails',
+    'Classic look removed; Paper is the only look',
+    'Even grids on the Tools screen and other fixes',
+  ] },
   { v: '2.0.0', notes: [
     'New look: Paper Mono font, box-shaped buttons, more themes',
     'Word: mail merge, watermarks, columns, different first page, track changes, spell check',
@@ -63,7 +82,7 @@ const releases = [
 ---
 <Prose
   title="What’s New · Voffice Changelog"
-  description="Release notes for Voffice, the private offline office suite for Android: what changed in every version, up to 2.0 with mail merge, track changes and PDF to Word."
+  description="Release notes for Voffice, the private offline office suite for Android: what changed in every version, up to 2.2 with text selection in PDFs, book and ID card scanning, tags, Trash and app lock."
 >
   <Fragment slot="heading">What’s <span class="mark">new</span></Fragment>
 
