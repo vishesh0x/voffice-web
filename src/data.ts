@@ -56,7 +56,7 @@ export const faqs = [
   },
   {
     q: 'How does the document scanner work?',
-    a: 'Point the camera at a page and Voffice finds its edges and captures it automatically. It crops and straightens the page, cleans it up with filters such as magic colour or black and white, and runs on-device text recognition so the PDF it saves is searchable. Latin, Devanagari, Chinese, Japanese and Korean scripts are supported.',
+    a: 'Point the camera at a page and Voffice finds its edges and captures it automatically. It crops and straightens the page, cleans it up with filters, and reads the text with Google ML Kit on the device, so the PDF it saves is searchable. Latin, Devanagari, Chinese, Japanese and Korean scripts are supported, with no download. It also has modes for books, ID cards, business cards and whiteboards.',
   },
   {
     q: 'Which permissions does Voffice ask for?',

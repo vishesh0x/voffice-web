@@ -2,10 +2,16 @@
 import Phone from './Phone.astro';
 import scans from '../assets/screens/phone-scans.png';
 const steps = [
-  ['Point the camera', 'Voffice finds the page edges live and captures it when the frame is steady.'],
+  ['Point the camera', 'Voffice finds the page edges live and captures it when the frame is steady. In a batch it waits for the next page.'],
   ['Straighten and clean', 'Perspective is corrected, shadows and colour casts removed; faint receipts come out dark.'],
-  ['Read the text', 'On-device recognition for Latin, Devanagari, Chinese, Japanese and Korean scripts.'],
-  ['Save a searchable PDF', 'A4 or fit to the image, one page or many, in your Scans list.'],
+  ['Read the text', 'Google ML Kit, bundled in the app, reads Latin, Devanagari, Chinese, Japanese and Korean scripts on the device.'],
+  ['Save a searchable PDF', 'A4 or fit to the image, one page or many. The file name comes from the first page’s title.'],
+];
+const modes = [
+  ['Book', 'two pages from one photo'],
+  ['ID card', 'both sides on one A4 page'],
+  ['Business card', 'to a new contact'],
+  ['Whiteboard', 'a filter for boards'],
 ];
 ---
 <section id="scanner" class="section" aria-labelledby="scan-title">
@@ -21,7 +27,9 @@ const steps = [
           <li><span class="n">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>
         ))}
       </ol>
-      <p class="note muted">Text recognition is part of the Google Play build. The F-Droid build has no proprietary parts and scans without it.</p>
+      <ul role="list" class="modes" aria-label="Scan modes">
+        {modes.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
+      </ul>
     </div>
   </div>
 </section>
@@ -35,7 +43,16 @@ const steps = [
   .n { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--hair-2); border-radius: var(--r-paper); font-size: 12px; color: var(--ink-2); }
   h3 { font-size: 15px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 2px; }
   .steps p { font-size: 14px; color: var(--ink-3); line-height: 1.55; }
-  .note { font-size: 13px; }
+  .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 4px 0 0; }
+  .modes li { display: grid; align-content: start; gap: 2px; padding: 12px 14px; border: 1px solid var(--hair); border-radius: 2px; background: var(--sheet); }
+  .modes li:first-child { border-radius: 6px 2px 2px 6px; }
+  .modes li:last-child { border-radius: 2px 6px 6px 2px; }
+  .modes strong { font-size: 14px; font-weight: 500; }
+  .modes span { font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+  @media (max-width: 1100px) {
+    .modes { grid-template-columns: 1fr 1fr; }
+    .modes li, .modes li:first-child, .modes li:last-child { border-radius: 2px; }
+  }
   @media (max-width: 900px) {
     .grid { grid-template-columns: 1fr; }
     .shot { order: 2; }
