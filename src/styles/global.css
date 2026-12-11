@@ -1,4 +1,4 @@
-/* Paper & Ink — the same world as the Voffice 2.0 app (DESIGN.md in vishesh0x/voffice):
+/* Paper & Ink — the same world as the Voffice app (DESIGN.md in vishesh0x/voffice):
    warm paper, black ink, one vermilion accent, hairlines instead of shadows, Paper Mono throughout. */
 
 @font-face {
@@ -45,6 +45,12 @@
 
   --play-edge: #1a1917;
   --cta-mark: var(--accent);
+
+  /* the mark's tile: paper in light, warm black in dark (docs/brand) */
+  --logo-a: #fbf9f4;
+  --logo-b: #efebe3;
+  --logo-ink: #1a1917;
+  --logo-edge: #dcd7cc;
 }
 
 /* Dark: follows the system unless the visitor picked a theme with the header toggle (html[data-theme]). */
@@ -69,6 +75,10 @@
     --k-img: #b9a0dc;
     --play-edge: var(--hair-2);
     --cta-mark: #c4421a;
+    --logo-a: #1f1d1a;
+    --logo-b: #1f1d1a;
+    --logo-ink: #f7f5f0;
+    --logo-edge: #34322d;
   }
 }
 :root[data-theme='dark'] {
@@ -91,6 +101,10 @@
   --k-img: #b9a0dc;
   --play-edge: var(--hair-2);
   --cta-mark: #c4421a;
+  --logo-a: #1f1d1a;
+  --logo-b: #1f1d1a;
+  --logo-ink: #f7f5f0;
+  --logo-edge: #34322d;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

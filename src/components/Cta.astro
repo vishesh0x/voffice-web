@@ -28,7 +28,8 @@ import { APP_VERSION, RELEASES_URL } from '../consts';
     background: var(--ink); color: var(--on-ink);
   }
   .copy { display: grid; gap: 20px; justify-items: start; }
-  .copy :global(svg) { border-radius: 14px; box-shadow: 0 0 0 1px color-mix(in oklab, var(--on-ink) 18%, transparent); }
+  /* On the ink panel the mark sits on the opposite tile: paper in light, warm black in dark */
+  .copy :global(.logo) { --logo-a: var(--on-ink); --logo-b: var(--on-ink); --logo-ink: var(--ink); --logo-edge: transparent; }
   .box .lede { color: color-mix(in oklab, var(--on-ink) 72%, var(--ink)); max-width: 44ch; }
   .box .mark { color: var(--cta-mark); }
   .get { display: grid; gap: 12px; justify-items: start; }
