@@ -1,6 +1,6 @@
 # voffice-web
 
-Landing page for [Voffice](https://github.com/vishesh0x/voffice), the private, offline office suite for Android
+Landing page for Voffice, the private, offline office suite for Android
 (`in.visheshraghuvanshi.voffice`). Built with Astro as a fully static site for Cloudflare.
 
 ## Develop
@@ -16,7 +16,8 @@ npm run preview
 
 1. Set your domain in `src/consts.ts` (`SITE_URL`). Canonical URLs, `robots.txt`, the sitemap, Open Graph tags
    and JSON-LD are all generated from it.
-2. Version, Play Store link and GitHub link live in the same file.
+2. The app version and the Play Store link live in the same file. Google Play is the only download, so the site
+   links nowhere else for the app.
 
 ## Deploy to Cloudflare
 
@@ -35,12 +36,15 @@ is served for unknown paths.
 - `src/components/`: one file per section; `src/data.ts` holds formats, PDF tools and FAQ copy
 - `src/assets/screens/`: app screens cropped from the Play Store screenshots; Astro converts them to AVIF/WebP
   at several widths at build time
+- `src/components/WhatsNew.astro`: what is new in the latest release; the PDF mark-up figure is drawn in HTML,
+  because the store screenshots predate 2.2
 - `src/pages/changelog.astro`: release notes, copied from the app's `fastlane/metadata/android/en-US/changelogs`
-- `public/og.png`: 1200×630 social card; `public/favicon.svg` and PNG icons come from the app's 2.0 launcher icon
+- `public/og.png`: 1200×630 social card; `public/favicon.svg`, the PNG icons and `src/components/Logo.astro` use the
+  folded-V mark from the app's `docs/brand/` (paper tile in light, warm-black tile in dark)
 
 ## Design
 
-The site follows the app's 2.0 "Paper & Ink" look (`DESIGN.md` in the app repo): warm paper `#F7F5F0`, ink
+The site follows the app's "Paper & Ink" look (`DESIGN.md` in the app repo): warm paper `#F7F5F0`, ink
 `#1A1917`, one vermilion accent `#C4421A`, hairlines instead of shadows, box-shaped controls, and a muted ink per
 file type. Tokens live at the top of `src/styles/global.css`, with a dark set under `prefers-color-scheme`.
 
