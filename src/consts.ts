@@ -10,4 +10,4 @@ export const APP_VERSION = '2.2.0';
 
 export const TITLE = 'Voffice: Offline Word, Excel, PowerPoint & PDF Editor for Android';
 export const DESCRIPTION =
-  'Voffice is a free, private office suite for Android. Edit Word, Excel, PowerPoint and PDF files, mail merge, track changes, convert PDF to Word and scan to searchable PDF, all offline. No internet permission, no ads, no account.';
+  'Voffice is a free, private office suite for Android. Edit Word, Excel, PowerPoint and PDF files, mark up and sign PDFs, convert PDF to Word and scan documents, books and ID cards to searchable PDF, all offline. No internet permission, no ads, no account.';
