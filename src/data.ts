@@ -20,9 +20,10 @@ export const pdfToolGroups = [
   {
     name: 'Edit and protect',
     tools: [
-      ['Draw and sign', 'ink, shapes, text, signature'], ['Fill forms', 'in any script, then flatten'], ['Redact', 'by hand or by search'],
+      ['Mark text', 'highlight, underline, strike'], ['Draw and sign', 'ink, shapes, saved signatures'], ['Fill forms', 'in any script, then flatten'], ['Redact', 'by hand or by search'],
       ['Watermark', 'text across every page'], ['Page numbers', '1, 2, 3 or i, ii, iii'], ['Protect', 'add a password'],
       ['Unlock', 'remove a password'], ['Properties', 'title, author, keywords'], ['Bookmarks and notes', 'add and edit'],
+      ['Reading view', 'text reflowed to your size'],
     ],
   },
   {
@@ -52,7 +53,7 @@ export const faqs = [
   },
   {
     q: 'What can I do with PDFs?',
-    a: 'Read with search, thumbnails, bookmarks and sticky-note comments; organize, merge, split, extract, insert, delete, rotate and crop pages; draw and sign; fill and flatten forms; redact, also by search; add watermarks and page numbers; compress; protect or unlock; edit document properties; convert PDF to Word, Excel or images and images to PDF; and compare two PDFs.',
+    a: 'Read with search, thumbnails, bookmarks, sticky-note comments and a reading view that reflows the text; select text and copy it or mark it with a highlight, underline or strike-through; organize, merge, split, extract, insert, delete, rotate and crop pages; draw and sign, with signatures kept on the device for the next document; fill and flatten forms; redact, also by search; add watermarks and page numbers; compress; protect or unlock; edit document properties; convert PDF to Word, Excel or images and images to PDF; and compare two PDFs.',
   },
   {
     q: 'How does the document scanner work?',
@@ -60,15 +61,15 @@ export const faqs = [
   },
   {
     q: 'Which permissions does Voffice ask for?',
-    a: 'Only the camera, and only when you use the scanner. Voffice has no internet permission and no storage permission: files are saved to Documents/Voffice through Android’s MediaStore, where any file manager can find them.',
+    a: 'Only the camera, and only when you use the scanner. App lock uses Android’s own fingerprint, face or screen lock. Voffice has no internet permission and no storage permission: files are saved to Documents/Voffice through Android’s MediaStore, where any file manager can find them.',
   },
   {
     q: 'Where are my files saved?',
-    a: 'Everything you create is saved in the Documents/Voffice folder on your device, and exported page images go to Pictures/Voffice. Nothing is stored in a cloud.',
+    a: 'Everything you create is saved in the Documents/Voffice folder on your device, and exported page images go to Pictures/Voffice. Files you delete go to the Trash in Voffice, where you can restore them. Nothing is stored in a cloud.',
   },
   {
     q: 'Does it work on tablets and Chromebooks?',
-    a: 'Yes. Voffice adapts to phones, foldables, tablets and Chromebooks with a navigation rail, list-detail layouts, keyboard shortcuts such as Ctrl+S, Ctrl+Z and Ctrl+F, mouse support, drag and drop and multi-window.',
+    a: 'Yes. Voffice adapts to phones, foldables, tablets and Chromebooks with a navigation rail, list-detail layouts, keyboard shortcuts such as Ctrl+S, Ctrl+Z and Ctrl+F, right-click menus in every editor, mouse support, drag and drop and multi-window.',
   },
   {
     q: 'Which languages is the app available in?',
