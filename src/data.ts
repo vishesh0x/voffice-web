@@ -40,7 +40,7 @@ export const pdfToolCount = pdfToolGroups.reduce((n, g) => n + g.tools.length, 0
 export const faqs = [
   {
     q: 'Is Voffice really free?',
-    a: 'Yes. Voffice is free, has no ads, no in-app purchases and no subscription. It is open source under the Apache 2.0 licence.',
+    a: 'Yes. Voffice is free, has no ads, no in-app purchases and no subscription. There is one version, on Google Play.',
   },
   {
     q: 'Does Voffice work without internet?',

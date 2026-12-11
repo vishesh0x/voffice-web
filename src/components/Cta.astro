@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import PlayBadge from './PlayBadge.astro';
-import { APP_VERSION, RELEASES_URL } from '../consts';
+import { APP_VERSION } from '../consts';
 ---
 <section class="cta" aria-labelledby="cta-title">
   <div class="container">
@@ -13,8 +13,7 @@ import { APP_VERSION, RELEASES_URL } from '../consts';
       </div>
       <div class="get">
         <PlayBadge id="footer-play" />
-        <a class="btn btn-line" href={RELEASES_URL} rel="noopener">Download APK</a>
-        <p class="note">Version {APP_VERSION} · Android 10 and later</p>
+        <p class="note">Version {APP_VERSION} · Android 10 and later · Google Play only</p>
       </div>
     </div>
   </div>

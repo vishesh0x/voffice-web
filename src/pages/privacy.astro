@@ -1,7 +1,7 @@
 ---
 import Prose from '../layouts/Prose.astro';
-import { AUTHOR, CONTACT_EMAIL, GITHUB_URL } from '../consts';
-const updated = '3 December 2026';
+import { AUTHOR, CONTACT_EMAIL } from '../consts';
+const updated = '11 December 2026';
 ---
 <Prose
   title="Privacy Policy · Voffice"
@@ -14,7 +14,7 @@ const updated = '3 December 2026';
     </div>
 
     <h2>Who we are</h2>
-    <p>Voffice (package <code>in.visheshraghuvanshi.voffice</code>) is an open-source office app for Android made by {AUTHOR}. This policy covers the Voffice app and this website.</p>
+    <p>Voffice (package <code>in.visheshraghuvanshi.voffice</code>) is an office app for Android made by {AUTHOR}, published on Google Play. This policy covers the Voffice app and this website.</p>
 
     <h2>Data the app collects</h2>
     <p>None. Voffice does not collect, store on a server, share or sell any personal or usage data. The app’s manifest removes Android’s <code>INTERNET</code> permission, which means the operating system does not allow the app to open network connections at all.</p>
@@ -22,27 +22,42 @@ const updated = '3 December 2026';
     <h2>Your files</h2>
     <p>Documents, spreadsheets, presentations, PDFs and images you open or create are read and written only on your device. Files you create are saved in <code>Documents/Voffice</code> (and exported page images in <code>Pictures/Voffice</code>) through Android’s MediaStore. Files you open are provided by you through the system file picker. Voffice does not request a storage permission and cannot browse your storage on its own.</p>
 
+    <h2>Data kept on your device</h2>
+    <p>Some features keep data in the app’s private storage on your device. None of it leaves the device:</p>
+    <ul>
+      <li>Drafts of documents, sheets and slides you are editing, saved every 30 seconds while there are changes, so work survives the app being closed.</li>
+      <li>Signatures you draw or import in Draw &amp; sign, kept for your next document until you delete them.</li>
+      <li>Your recent files, starred files, tags and settings.</li>
+      <li>Files you delete, which go to the Trash until you restore them or delete them for good.</li>
+    </ul>
+
     <h2>Deleting your data</h2>
-    <p>Because nothing is sent to us, there is no account or server copy to delete. To remove everything, delete the files in <code>Documents/Voffice</code> and <code>Pictures/Voffice</code> with any file manager, and uninstall the app to clear its settings and recent-files list.</p>
+    <p>Because nothing is sent to us, there is no account or server copy to delete. To remove everything, empty the Trash, delete the files in <code>Documents/Voffice</code> and <code>Pictures/Voffice</code> with any file manager, and uninstall the app to clear its drafts, signatures, settings and recent-files list.</p>
 
     <h2>Camera</h2>
     <p>Voffice asks for the camera permission only to scan documents. Camera frames are processed on your device for edge detection, cropping, filters and text recognition, and are saved only when you choose to save a scan. Nothing is uploaded. You can use every other feature without granting this permission.</p>
 
     <h2>Text recognition</h2>
-    <p>The Google Play version uses on-device text recognition models bundled in the app. Recognition runs locally and the app has no network access to send images or text anywhere. The F-Droid version contains no proprietary components.</p>
+    <p>Voffice reads the text in scans and pictures with Google ML Kit Text Recognition, using the models that are bundled in the app. Recognition runs on your device and nothing is downloaded. ML Kit includes a logging component that would add the <code>INTERNET</code> permission; Voffice’s manifest removes that permission, so ML Kit cannot send images, text or usage data anywhere.</p>
+
+    <h2>Business cards</h2>
+    <p>When you scan a business card, Voffice reads it on your device and opens Android’s new-contact screen with the details filled in. Voffice has no contacts permission and saves nothing to your contacts; the contact is saved only if you save it in your contacts app.</p>
+
+    <h2>App lock</h2>
+    <p>If you turn on App lock in Settings, Android checks your fingerprint, face or screen lock. Voffice only receives the result (unlocked or not). It never sees or stores your biometric data.</p>
 
     <h2>Third parties</h2>
-    <p>The app contains no advertising, analytics or tracking SDKs. If you share a file from Voffice to another app, that app’s privacy policy applies to what you share. Google Play may collect data about installs under Google’s own privacy policy.</p>
+    <p>The app contains no advertising, analytics or tracking SDKs. The only third-party code that handles your content is ML Kit, described above, which runs offline. If you share a file from Voffice to another app, that app’s privacy policy applies to what you share. Google Play may collect data about installs under Google’s own privacy policy.</p>
 
     <h2>This website</h2>
-    <p>This website sets no cookies and runs no analytics or advertising scripts. It is served by Cloudflare, which processes standard request data (such as IP address and browser type) to deliver and protect the site, under Cloudflare’s privacy policy.</p>
+    <p>This website sets no cookies and runs no advertising scripts. It is served by Cloudflare, which processes standard request data (such as IP address and browser type) to deliver and protect the site, under Cloudflare’s privacy policy. The site uses Cloudflare Web Analytics to count page views. It uses no cookies, does not track you across sites and does not identify you. Your theme choice (light or dark) is stored in your browser only.</p>
 
     <h2>Children</h2>
     <p>Voffice does not knowingly collect any information from anyone, including children, because it collects no information at all.</p>
 
     <h2>Changes</h2>
-    <p>If this policy changes, the new version will be published on this page with a new date. Because the app’s source code is public, any change in behaviour is also visible in the <a href={GITHUB_URL} rel="noopener">repository history</a>.</p>
+    <p>If this policy changes, the new version will be published on this page with a new date.</p>
 
     <h2>Contact</h2>
-    <p>Questions about privacy? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or open an issue on <a href={`${GITHUB_URL}/issues`} rel="noopener">GitHub</a>.</p>
+    <p>Questions about privacy? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 </Prose>

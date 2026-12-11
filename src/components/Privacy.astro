@@ -1,10 +1,9 @@
 ---
-import { GITHUB_URL } from '../consts';
 const facts = [
   ['No internet permission', 'Android itself keeps Voffice off the network. It can’t upload, sync, track or show an ad.'],
   ['Camera, for scanning only', 'The one permission it asks for. Frames are processed on the device and saved only when you say so.'],
   ['No storage permission', 'Files are saved through Android’s MediaStore and opened with the system picker, one at a time, by you.'],
-  ['Open source', 'Apache 2.0. Read the code, build it yourself, check every claim on this page.'],
+  ['App lock', 'Fingerprint, face or screen lock when the app opens. Recent apps then show no document.'],
 ];
 ---
 <section id="privacy" class="section" aria-labelledby="privacy-title">
@@ -22,7 +21,7 @@ const facts = [
     </div>
 
     <figure class="sheet" data-inview>
-      <figcaption class="file"><span>AndroidManifest.xml</span><a class="link-u" href={`${GITHUB_URL}/blob/master/app/src/main/AndroidManifest.xml`} rel="noopener">View on GitHub</a></figcaption>
+      <figcaption class="file"><span>AndroidManifest.xml</span><span>from the app’s source</span></figcaption>
       <pre><code><span class="c">&lt;!-- Fully offline: the only permission is the camera,
      used by the scanner. --&gt;</span>
 <span class="t">&lt;uses-permission</span> <span class="a">android:name</span>=<span class="s">"android.permission.CAMERA"</span> <span class="t">/&gt;</span>

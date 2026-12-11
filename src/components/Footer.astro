@@ -1,12 +1,12 @@
 ---
 import Logo from './Logo.astro';
-import { AUTHOR, CONTACT_EMAIL, GITHUB_URL, PLAY_URL, APP_VERSION, RELEASES_URL } from '../consts';
+import { AUTHOR, CONTACT_EMAIL, PLAY_URL, APP_VERSION } from '../consts';
 const year = new Date().getFullYear();
 const cols = [
   { h: 'Product', links: [['/#features', 'Features'], ['/#formats', 'Supported formats'], ['/changelog', 'What’s new'], ['/#faq', 'FAQ']] },
-  { h: 'Get Voffice', links: [[PLAY_URL, 'Google Play'], [RELEASES_URL, 'APK downloads'], [GITHUB_URL, 'Source code']] },
-  { h: 'Help', links: [['/support', 'Help & support'], [`${GITHUB_URL}/issues`, 'Report an issue'], [`mailto:${CONTACT_EMAIL}`, CONTACT_EMAIL]] },
-  { h: 'Legal', links: [['/privacy', 'Privacy policy'], ['/terms', 'Terms of use'], [`${GITHUB_URL}/blob/master/LICENSE`, 'Apache 2.0 licence']] },
+  { h: 'Get Voffice', links: [[PLAY_URL, 'Google Play'], ['/changelog', 'Release notes']] },
+  { h: 'Help', links: [['/support', 'Help & support'], [`mailto:${CONTACT_EMAIL}`, CONTACT_EMAIL]] },
+  { h: 'Legal', links: [['/privacy', 'Privacy policy'], ['/terms', 'Terms of use']] },
 ];
 ---
 <footer class="site-footer">
@@ -29,7 +29,7 @@ const cols = [
   <div class="container">
     <div class="base">
       <p>© {year} {AUTHOR}</p>
-      <p>Version {APP_VERSION} · Free and open source</p>
+      <p>Version {APP_VERSION} · Free, no ads, no account</p>
     </div>
   </div>
 </footer>

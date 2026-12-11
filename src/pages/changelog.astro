@@ -1,7 +1,6 @@
 ---
 import Prose from '../layouts/Prose.astro';
 import PlayBadge from '../components/PlayBadge.astro';
-import { RELEASES_URL } from '../consts';
 
 // From fastlane/metadata/android/en-US/changelogs in vishesh0x/voffice, newest first.
 const releases = [
@@ -76,7 +75,7 @@ const releases = [
       </li>
     ))}
   </ol>
-  <div class="get"><PlayBadge /><a class="btn btn-line" href={RELEASES_URL} rel="noopener">Download APK</a></div>
+  <div class="get"><PlayBadge /></div>
 </Prose>
 
 <style>

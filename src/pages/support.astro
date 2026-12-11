@@ -1,6 +1,6 @@
 ---
 import Prose from '../layouts/Prose.astro';
-import { CONTACT_EMAIL, GITHUB_URL, PLAY_URL } from '../consts';
+import { CONTACT_EMAIL, PLAY_URL } from '../consts';
 import { faqs } from '../data';
 ---
 <Prose
@@ -18,7 +18,7 @@ import { faqs } from '../data';
     <li>
       <h2>Report a bug</h2>
       <p>Say what you did, what happened and your device. Attach the file if you can share it.</p>
-      <a href={`${GITHUB_URL}/issues/new`} rel="noopener">Open an issue on GitHub</a>
+      <a href={`mailto:${CONTACT_EMAIL}?subject=Voffice%20bug`}>Email a bug report</a>
     </li>
     <li>
       <h2>Rate the app</h2>

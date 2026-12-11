@@ -11,9 +11,9 @@ import Screens from '../components/Screens.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import { faqs } from '../data';
-import { APP_ID, APP_VERSION, AUTHOR, CONTACT_EMAIL, DESCRIPTION, GITHUB_URL, PLAY_URL, SITE_URL } from '../consts';
+import { APP_ID, APP_VERSION, AUTHOR, CONTACT_EMAIL, DESCRIPTION, PLAY_URL, SITE_URL } from '../consts';
 
-const author = { '@type': 'Person', name: AUTHOR, email: CONTACT_EMAIL, url: 'https://github.com/vishesh0x' };
+const author = { '@type': 'Person', name: AUTHOR, email: CONTACT_EMAIL };
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -32,8 +32,7 @@ const jsonLd = [
     identifier: APP_ID,
     installUrl: PLAY_URL,
     downloadUrl: PLAY_URL,
-    sameAs: [PLAY_URL, GITHUB_URL],
-    license: 'https://www.apache.org/licenses/LICENSE-2.0',
+    sameAs: [PLAY_URL],
     isAccessibleForFree: true,
     inLanguage: ['en', 'hi'],
     permissions: 'android.permission.CAMERA',

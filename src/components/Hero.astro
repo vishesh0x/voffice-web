@@ -1,8 +1,7 @@
 ---
 import Phone from './Phone.astro';
 import PlayBadge from './PlayBadge.astro';
-import Icon from './Icon.astro';
-import { APP_VERSION, RELEASES_URL } from '../consts';
+import { APP_VERSION } from '../consts';
 import home from '../assets/screens/phone-home.png';
 import doc from '../assets/screens/phone-document.png';
 ---
@@ -16,7 +15,7 @@ import doc from '../assets/screens/phone-document.png';
       </p>
       <div class="actions enter" style="--d:2">
         <PlayBadge id="hero-play" />
-        <a class="btn btn-line apk" href={RELEASES_URL} rel="noopener"><Icon name="download" size={18} />Download APK</a>
+        <a class="btn btn-line apk" href="#new">What’s new in 2.2</a>
       </div>
       <p class="facts enter" style="--d:3">
         <span>v{APP_VERSION}</span><span>Android 10+</span><span>Free, no ads</span><span>No account</span>
