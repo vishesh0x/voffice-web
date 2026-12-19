@@ -1,11 +1,11 @@
 // Content shared by the page and its structured data, so the two never drift apart.
 
 export const formats = [
-  { family: 'Documents', k: 'doc', open: ['.docx', '.doc', '.odt', '.fodt', '.rtf', '.md', '.txt'], save: ['.docx', '.odt', '.rtf', '.pdf', '.html', '.md', '.txt'] },
-  { family: 'Spreadsheets', k: 'sheet', open: ['.xlsx', '.xls', '.ods', '.fods', '.csv'], save: ['.xlsx', '.ods', '.csv', '.pdf'] },
+  { family: 'Documents', k: 'doc', open: ['.docx', '.doc', '.odt', '.fodt', '.rtf', '.md', '.txt', '.epub'], save: ['.docx', '.odt', '.rtf', '.pdf', '.html', '.md', '.txt'] },
+  { family: 'Spreadsheets', k: 'sheet', open: ['.xlsx', '.xls', '.ods', '.fods', '.csv', '.tsv'], save: ['.xlsx', '.ods', '.csv', '.pdf'] },
   { family: 'Presentations', k: 'slide', open: ['.pptx', '.ppt', '.pps', '.pot', '.odp', '.fodp'], save: ['.pptx', '.odp', '.pdf'] },
   { family: 'PDF', k: 'pdf', open: ['.pdf'], save: ['.pdf', '.docx', '.xlsx', '.jpg', '.png', '.txt'] },
-  { family: 'Images', k: 'img', open: ['.jpg', '.png', '.webp', '.heic'], save: ['.pdf'] },
+  { family: 'Images', k: 'img', open: ['.jpg', '.png', '.webp', '.heic', '.gif', '.bmp', '.avif'], save: ['.pdf'] },
 ] as const;
 
 export const pdfToolGroups = [
