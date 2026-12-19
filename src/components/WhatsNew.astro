@@ -1,52 +1,50 @@
 ---
-// What changed in 2.1 and 2.2 (fastlane changelogs 11 and 12 and the app README).
-// The store screenshots predate 2.2, so the lead feature is drawn as an HTML figure, not shown as a screenshot.
+// What changed in 2.4 (fastlane changelog 14, docs/RELEASE_NOTES_2.4.0.md and the app README).
+// 2.4 is about files that are damaged, old or odd, so the lead is drawn as an HTML figure of the damaged-file message.
 const groups = [
-  { k: 'pdf', h: 'PDF', items: [
-    ['Select and mark text', 'Long press to select, then copy, highlight, underline or strike through.'],
-    ['Reading view', 'A page’s text reflowed into paragraphs, at the size you choose.'],
-    ['Saved signatures', 'Draw one on a pad or import it. It stays on the device for the next document.'],
+  { k: 'doc', h: 'Documents and books', items: [
+    ['Old Word files', 'Word 6 and Word 95 .doc files, Word 2003 XML and flat Word XML open.'],
+    ['EPUB books', 'Chapters in order, with pictures, title and author. A book with DRM gives a message.'],
+    ['Text in any encoding', 'UTF-16 and 22 old code pages show the right letters, and a save keeps the encoding and line ends.'],
   ] },
-  { k: 'img', h: 'Scanner', items: [
-    ['Book mode', 'A photo of an open book becomes its two pages, cut along the spine.'],
-    ['ID cards and business cards', 'Both sides of a card on one A4 page at real size, or a card read into a new contact.'],
-    ['Whiteboards and batches', 'A whiteboard filter, and auto-capture that waits for the next page.'],
+  { k: 'sheet', h: 'Sheets', items: [
+    ['Zeros that stay', 'Text that looks like a number, such as 00123, phone numbers and IDs, stays text.'],
+    ['Formats as in Excel', '1904 dates, East Asian dates, currency, elapsed time and formats with conditions.'],
+    ['Old and odd files', 'Excel 5.0 and 95, XML Spreadsheet 2003, and CSV files with quotes, pipes or a sep= line.'],
   ] },
-  { k: 'doc', h: 'Files', items: [
-    ['Tags', 'Tag files, then filter Home by a tag chip.'],
-    ['Trash with Undo', 'Delete moves files to the Trash. Restore them, or delete them for good.'],
-    ['Select many', 'Long press a file, then share, star, tag, merge or delete a group.'],
+  { k: 'slide', h: 'Slides', items: [
+    ['Damaged decks', 'Broken packages, duplicate parts and odd part names are read correctly.'],
+    ['Old pictures', 'EMF and WMF pictures show the picture that they hold.'],
+    ['Saves that open anywhere', 'A save adds the package lists that were missing, so other programs open the file.'],
   ] },
-  { k: 'sheet', h: 'Everywhere', items: [
-    ['Menus where you work', 'Long press or right-click in a PDF, document, sheet or slide.'],
-    ['Widget and tile', 'Scan, New and Open on the home screen; the scanner in Quick Settings.'],
-    ['App lock', 'Fingerprint, face or screen lock, and no document in recent apps.'],
+  { k: 'pdf', h: 'PDF and pictures', items: [
+    ['Repaired for the viewer', 'A damaged PDF that Android’s viewer refuses is repaired, then shown.'],
+    ['No lost pages', 'Every PDF tool checks the file that it writes, and does not save one that lost pages.'],
+    ['More picture types', 'GIF, BMP and AVIF open. Photos turn the right way from their EXIF data.'],
   ] },
 ] as const;
 ---
 <section id="new" class="section" aria-labelledby="new-title">
   <div class="container">
     <div class="section-head">
-      <h2 id="new-title" class="h-section rule">New in <span class="mark">2.2</span></h2>
-      <p class="lede">Long press anything, mark up PDFs, and scan books, ID cards and business cards. Text recognition now comes in the app, so it works with no download.</p>
+      <h2 id="new-title" class="h-section rule">New in <span class="mark">2.4</span></h2>
+      <p class="lede">Voffice 2.4 was tested with damaged, cut-short, very large and unusual files of every kind. They now open with what can be read, and none of them stops the app.</p>
     </div>
 
     <div class="lead">
-      <figure class="demo" aria-label="Drawing of a PDF page in Voffice: a selected sentence with two handles and a menu with Copy, Highlight, Underline and Strike">
-        <div class="page" aria-hidden="true">
-          <p class="t">Lease agreement</p>
-          <p>This agreement is made between the landlord and the tenant for the flat described below.</p>
-          <p class="menu-line">
-            <span class="menu"><span>Copy</span><span class="on">Highlight</span><span>Underline</span><span>Strike</span></span>
-            The rent is <span class="sel"><i class="h l"></i>due on the first day of each month<i class="h r"></i></span> and is paid by bank transfer.
-          </p>
-          <p>Either party may end the lease with <span class="hl">two months’ written notice</span>. The deposit is returned within <span class="ul">thirty days</span> of the end of the lease.</p>
+      <figure class="demo" aria-label="Drawing of a damaged Word file open in Voffice: a message at the top of the page says the file is damaged and the original stays as it is, and the text stops where the file was cut">
+        <div class="page torn" aria-hidden="true">
+          <p class="notice"><span class="ic">!</span>This file is damaged. Voffice shows the parts that it could read. Save makes a new copy, so the original file stays as it is.</p>
+          <p class="t">Quarterly report</p>
+          <p>Sales grew in every region this quarter. The north region grew the most, with new stores in three cities.</p>
+          <p>Costs stayed close to the plan. The team will review the prices for the next quarter and send the new list by the end of</p>
         </div>
       </figure>
       <div class="lead-copy">
-        <h3 class="h-sub">Mark up a PDF like paper</h3>
-        <p>Long press a word, drag the handles, then copy the text or mark it with a highlight, underline or strike-through. The marks are saved as standard PDF annotations, so other PDF readers show them too.</p>
-        <p class="muted">Drawing of the feature. Store screenshots for 2.2 are not out yet.</p>
+        <h3 class="h-sub">Damaged files open</h3>
+        <p>A file that is damaged or cut short opens with the text up to the damage, and Voffice tells you so. Save makes a new copy, so the original file is never saved over.</p>
+        <p>A file with a password asks for it. A file type that Voffice cannot open gets a plain message and an Open in another app button.</p>
+        <p class="muted">Drawing of the feature, with the message as the app shows it.</p>
       </div>
     </div>
 
@@ -69,7 +67,7 @@ const groups = [
   .lead-copy p { color: var(--ink-2); font-size: 15px; max-width: 48ch; }
   .lead-copy .muted { color: var(--ink-3); font-size: 13px; }
 
-  /* A PDF page is white in both themes, as it is in the app */
+  /* A page is white in both themes, as it is in the app */
   .demo { padding: clamp(20px, 4vw, 48px); border: 1px solid var(--hair); border-radius: var(--r-card); background: var(--paper-2); }
   .page {
     max-width: 560px; margin-inline: auto; padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 44px);
@@ -78,19 +76,18 @@ const groups = [
   }
   .page p + p { margin-top: 12px; }
   .page .t { font-size: 1.35em; color: #2b5ba6; margin-bottom: 4px; }
-  .menu-line { position: relative; padding-top: 52px; }
-  .menu {
-    position: absolute; top: 4px; left: 18%; display: flex; gap: 2px; padding: 4px;
-    border-radius: 6px; background: #1a1917; font: 500 12px/1 var(--mono); color: #f7f5f0; white-space: nowrap;
+  .notice {
+    display: flex; gap: 10px; align-items: flex-start; margin: 0 0 20px; padding: 12px 14px;
+    border-radius: 6px; background: #1a1917; color: #f7f5f0; font: 400 12.5px/1.5 var(--mono);
   }
-  .menu span { padding: 8px 10px; border-radius: 3px; }
-  .menu .on { background: #c4421a; }
-  .sel { position: relative; background: rgb(196 66 26 / 0.18); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  .h { position: absolute; bottom: -9px; width: 10px; height: 10px; background: #c4421a; border-radius: 0 50% 50% 50%; }
-  .h.l { left: -9px; transform: rotate(90deg); }
-  .h.r { right: -9px; }
-  .hl { background: #f6e27a; }
-  .ul { text-decoration: underline; text-decoration-color: #2b7148; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .notice + p { margin-top: 0; }
+  .ic { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #c4421a; color: #fff; font-weight: 500; font-size: 12px; line-height: 1; }
+  /* The file stops where it was cut: the page ends in a torn edge */
+  .torn {
+    padding-bottom: clamp(32px, 5vw, 52px);
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+  }
 
   .groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; margin-top: clamp(56px, 8vw, 104px); }
   .group h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
@@ -100,9 +97,5 @@ const groups = [
 
   @media (max-width: 1000px) { .groups { grid-template-columns: 1fr 1fr; gap: 40px 28px; } }
   @media (max-width: 900px) { .lead { grid-template-columns: 1fr; } }
-  @media (max-width: 600px) {
-    .groups { grid-template-columns: 1fr; }
-    .menu { left: 0; }
-    .menu span { padding: 8px 7px; }
-  }
+  @media (max-width: 600px) { .groups { grid-template-columns: 1fr; } }
 </style>
