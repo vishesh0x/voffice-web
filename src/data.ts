@@ -73,6 +73,6 @@ export const faqs = [
   },
   {
     q: 'Which languages is the app available in?',
-    a: 'English and Hindi (हिन्दी). On Android 13 and later you can choose the app language in Settings.',
+    a: 'English, Hindi (हिन्दी), Spanish (Español), Portuguese (Português, Brazil), French (Français), German (Deutsch) and Indonesian (Bahasa Indonesia). You can choose the app language in Settings on every Android version.',
   },
 ];
