@@ -6,7 +6,7 @@ export const APP_ID = 'in.visheshraghuvanshi.voffice';
 export const PLAY_URL = `https://play.google.com/store/apps/details?id=${APP_ID}`;
 export const AUTHOR = 'Vishesh Raghuvanshi';
 export const CONTACT_EMAIL = 'mail@visheshraghuvanshi.in';
-export const APP_VERSION = '2.2.0';
+export const APP_VERSION = '2.4.0';
 
 export const TITLE = 'Voffice: Offline Word, Excel, PowerPoint & PDF Editor for Android';
 export const DESCRIPTION =
