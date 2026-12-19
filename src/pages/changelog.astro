@@ -2,8 +2,23 @@
 import Prose from '../layouts/Prose.astro';
 import PlayBadge from '../components/PlayBadge.astro';
 
-// From fastlane/metadata/android/en-US/changelogs in vishesh0x/voffice, newest first.
+// From fastlane/metadata/android/en-US/changelogs in vishesh0x/voffice-android, newest first.
 const releases = [
+  { v: '2.4.0', notes: [
+    'Damaged, cut-short and unusual files open with what can be read, as a copy, and do not stop the app',
+    'Clear messages for files with a password and for file types that Voffice cannot open, with an Open in another app button',
+    'Old Word 6/95 and Excel 5/95 files, and text files in old code pages, read correctly',
+    'EPUB books and more picture types (GIF, BMP, AVIF) open',
+    'Text, CSV and Markdown files save back as they came',
+    'PDF: damaged files are repaired for the viewer',
+  ] },
+  { v: '2.3.0', notes: [
+    'New languages: Spanish, Portuguese (Brazil), French, German and Indonesian, with a language picker on every Android version',
+    'PDF: the page count follows the page you read; zoom and move around in every view; a page bar that hides; book view fills the screen',
+    'Calm screen changes: no shrinking screen on Back, and a file grows out of its card',
+    'Better Excel formulas, old .xls and .ppt files and .pptx tables',
+    'Large files use less memory; fixes for PDF page marks',
+  ] },
   { v: '2.2.0', notes: [
     'On-device text recognition with Google ML Kit for scans and pictures, with no download',
     'Long press or right-click in PDF, Word, Sheets and Slides for a menu',
@@ -82,7 +97,7 @@ const releases = [
 ---
 <Prose
   title="What’s New · Voffice Changelog"
-  description="Release notes for Voffice, the private offline office suite for Android: what changed in every version, up to 2.2 with text selection in PDFs, book and ID card scanning, tags, Trash and app lock."
+  description="Release notes for Voffice, the private offline office suite for Android: what changed in every version, up to 2.4, which opens damaged, old and unusual files, EPUB books and more picture types."
 >
   <Fragment slot="heading">What’s <span class="mark">new</span></Fragment>
 
