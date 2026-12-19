@@ -36,9 +36,9 @@ is served for unknown paths.
 - `src/components/`: one file per section; `src/data.ts` holds formats, PDF tools and FAQ copy
 - `src/assets/screens/`: app screens cropped from the Play Store screenshots; Astro converts them to AVIF/WebP
   at several widths at build time
-- `src/components/WhatsNew.astro`: what is new in the latest release; the PDF mark-up figure is drawn in HTML,
-  because the store screenshots predate 2.2
-- `src/pages/changelog.astro`: release notes, copied from the app's `fastlane/metadata/android/en-US/changelogs`
+- `src/components/WhatsNew.astro`: what is new in the latest release (2.4); the damaged-file message is drawn in
+  HTML, with the app's own wording
+- `src/pages/changelog.astro`: release notes, copied from `fastlane/metadata/android/en-US/changelogs` in voffice-android
 - `public/og.png`: 1200×630 social card; `public/favicon.svg`, the PNG icons and `src/components/Logo.astro` use the
   folded-V mark from the app's `docs/brand/` (paper tile in light, warm-black tile in dark)
 
