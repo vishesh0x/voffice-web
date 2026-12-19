@@ -52,6 +52,10 @@ export const faqs = [
     a: 'Yes. Voffice opens and edits .docx, .xlsx and .pptx, the older .doc, .xls and .ppt formats, and LibreOffice / OpenDocument files, flat ones included (.odt, .ods, .odp, .fodt, .fods, .fodp). Edits are saved back in the same modern format, so the files keep working in Microsoft Office, Google Docs and LibreOffice.',
   },
   {
+    q: 'What happens if a file is damaged?',
+    a: 'Voffice opens it with what can be read, and a message says that the file is damaged. Save makes a new copy, so the original file is not saved over. A Word, Excel, PowerPoint, OpenDocument or PDF file with a password asks for it, and a damaged PDF is repaired for the viewer. A file type that Voffice cannot open gives a plain message and an Open in another app button.',
+  },
+  {
     q: 'What can I do with PDFs?',
     a: 'Read with search, thumbnails, bookmarks, sticky-note comments and a reading view that reflows the text; select text and copy it or mark it with a highlight, underline or strike-through; organize, merge, split, extract, insert, delete, rotate and crop pages; draw and sign, with signatures kept on the device for the next document; fill and flatten forms; redact, also by search; add watermarks and page numbers; compress; protect or unlock; edit document properties; convert PDF to Word, Excel or images and images to PDF; and compare two PDFs.',
   },
