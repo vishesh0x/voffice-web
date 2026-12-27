@@ -12,7 +12,7 @@ export const pdfToolGroups = [
   {
     name: 'Organize',
     tools: [
-      ['Organize pages', 'reorder, add blanks'], ['Merge', 'many files into one'], ['Split', 'by range or page'],
+      ['Organize pages', 'reorder, add blanks'], ['Merge', 'many files into one'], ['Split', 'by range or page'], ['Split every N pages', 'equal parts'],
       ['Extract pages', 'keep only some'], ['Insert pages', 'from another PDF'], ['Delete pages', 'remove what you don’t need'],
       ['Rotate', 'every page or one'], ['Crop pages', 'trim the margins'],
     ],
@@ -21,17 +21,26 @@ export const pdfToolGroups = [
     name: 'Edit and protect',
     tools: [
       ['Mark text', 'highlight, underline, strike'], ['Draw and sign', 'ink, shapes, saved signatures'], ['Fill forms', 'in any script, then flatten'], ['Redact', 'by hand or by search'],
-      ['Watermark', 'text across every page'], ['Page numbers', '1, 2, 3 or i, ii, iii'], ['Protect', 'add a password'],
-      ['Unlock', 'remove a password'], ['Properties', 'title, author, keywords'], ['Bookmarks and notes', 'add and edit'],
+      ['Watermark', 'text across every page'], ['Page numbers', '1, 2, 3 or i, ii, iii'], ['Header and footer', 'your text on every page'], ['Protect', 'add a password'],
+      ['Unlock', 'remove a password'], ['Digital signature', 'with your certificate'], ['Bookmarks and notes', 'add and edit'],
       ['Reading view', 'text reflowed to your size'],
     ],
   },
   {
     name: 'Convert and compare',
     tools: [
-      ['PDF to Word', 'editable .docx'], ['PDF to Excel', 'tables to .xlsx'], ['PDF to images', 'one picture per page'],
+      ['PDF to Word', 'editable .docx'], ['PDF to Excel', 'tables to .xlsx'], ['PDF to PowerPoint', 'one slide per page'], ['PDF to EPUB', 'a book for e-readers'],
+      ['PDF to images', 'one picture per page'], ['Files to PDF', 'documents and slides'],
       ['Images to PDF', 'photos into one file'], ['Extract text', 'plain text out'], ['Compress', 'smaller, text kept'],
       ['Compare PDFs', 'what changed between two'],
+    ],
+  },
+  {
+    name: 'Advanced',
+    tools: [
+      ['Optimize PDF', 'smaller, same look'], ['Bates numbering', 'page numbers for legal files'], ['Verify signatures', 'changed since signing?'],
+      ['Export comments', 'to an XFDF file'], ['Import comments', 'from an XFDF file'], ['PDF/A copy', 'for archives, with a check'],
+      ['Properties', 'title, author, keywords'],
     ],
   },
 ] as const;
