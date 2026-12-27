@@ -62,11 +62,19 @@ export const faqs = [
   },
   {
     q: 'What happens if a file is damaged?',
-    a: 'Voffice opens it with what can be read, and a message says that the file is damaged. Save makes a new copy, so the original file is not saved over. A Word, Excel, PowerPoint, OpenDocument or PDF file with a password asks for it, and a damaged PDF is repaired for the viewer. A file type that Voffice cannot open gives a plain message and an Open in another app button.',
+    a: 'Voffice opens it with what can be read, and a message says that the file is damaged. Save makes a new copy, so the original file is not saved over. A damaged PDF is repaired for the viewer. A file type that Voffice cannot open gives a plain message and an Open in another app button.',
+  },
+  {
+    q: 'Can I open a file with a password?',
+    a: 'Yes. Voffice asks for the password of a Word, Excel, PowerPoint, OpenDocument or PDF file, and also of old .doc, .xls and .ppt files. When you save over a .docx, .xlsx, .pptx, .odt, .ods or .odp file, it keeps its password. A copy that you save as a new file has no password.',
+  },
+  {
+    q: 'Does a save keep the parts that Voffice cannot show?',
+    a: 'In most files, yes. Pivot tables, Excel Tables, print setup, links, fields, content controls, charts and shapes go back into the file when you save. Macros stay in .docm, .xlsm and .pptm files, but Voffice does not run them. If a save would remove something from a Word, Excel or OpenDocument file, Voffice tells you first, and you can save a copy to keep the original file as it is.',
   },
   {
     q: 'What can I do with PDFs?',
-    a: 'Read with search, thumbnails, bookmarks, sticky-note comments and a reading view that reflows the text; select text and copy it or mark it with a highlight, underline or strike-through; organize, merge, split, extract, insert, delete, rotate and crop pages; draw and sign, with signatures kept on the device for the next document; fill and flatten forms; redact, also by search; add watermarks and page numbers; compress; protect or unlock; edit document properties; convert PDF to Word, Excel or images and images to PDF; and compare two PDFs.',
+    a: 'Read with search, thumbnails, bookmarks, sticky-note comments and a reading view that reflows the text; select text and copy it or mark it with a highlight, underline or strike-through; organize, merge, split, extract, insert, delete, rotate and crop pages; draw and sign, with signatures kept on the device for the next document; fill and flatten forms; sign with a certificate and check digital signatures; redact, also by search; add watermarks, headers, footers and page numbers; compress; protect or unlock; edit document properties; convert PDF to Word, Excel, PowerPoint, EPUB or images, and files and images to PDF; and compare two PDFs.',
   },
   {
     q: 'How does the document scanner work?',
@@ -78,7 +86,7 @@ export const faqs = [
   },
   {
     q: 'Where are my files saved?',
-    a: 'Everything you create is saved in the Documents/Voffice folder on your device, and exported page images go to Pictures/Voffice. Files you delete go to the Trash in Voffice, where you can restore them. Nothing is stored in a cloud.',
+    a: 'Everything you create is saved in the Documents/Voffice folder on your device, and exported page images go to Pictures/Voffice. Files you delete go to the Trash in Voffice, where you can restore them for 30 days. Nothing is stored in a cloud.',
   },
   {
     q: 'Does it work on tablets and Chromebooks?',
