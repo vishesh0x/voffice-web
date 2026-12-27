@@ -1,49 +1,49 @@
 ---
-// What changed in 2.4 (fastlane changelog 14, docs/RELEASE_NOTES_2.4.0.md and the app README).
-// 2.4 is about files that are damaged, old or odd, so the lead is drawn as an HTML figure of the damaged-file message.
+// What changed in 2.5 (docs/RELEASE_NOTES_2.5.0.md, 2.5.1 and 2.5.2 in voffice-android).
+// The lead is drawn as an HTML figure of a compared document, with the app's own message.
 const groups = [
-  { k: 'doc', h: 'Documents and books', items: [
-    ['Old Word files', 'Word 6 and Word 95 .doc files, Word 2003 XML and flat Word XML open.'],
-    ['EPUB books', 'Chapters in order, with pictures, title and author. A book with DRM gives a message.'],
-    ['Text in any encoding', 'UTF-16 and 22 old code pages show the right letters, and a save keeps the encoding and line ends.'],
+  { k: 'doc', h: 'Documents', items: [
+    ['Saves keep the whole file', 'Fields, content controls, charts and shapes stay in the file, also the parts that Voffice does not show.'],
+    ['Endnotes and headers', 'Endnotes next to footnotes, and different headers and footers on odd and even pages.'],
+    ['New page views', 'Web layout fills the window with the text. On a wide window, two pages show side by side.'],
   ] },
   { k: 'sheet', h: 'Sheets', items: [
-    ['Zeros that stay', 'Text that looks like a number, such as 00123, phone numbers and IDs, stays text.'],
-    ['Formats as in Excel', '1904 dates, East Asian dates, currency, elapsed time and formats with conditions.'],
-    ['Old and odd files', 'Excel 5.0 and 95, XML Spreadsheet 2003, and CSV files with quotes, pipes or a sep= line.'],
+    ['Type it as you say it', '24/12/2026, 14:30, 5% and ₹1,200.50 become real values with their format.'],
+    ['Formulas that follow', 'A new or deleted row or column also moves the formulas on other sheets, and undo takes all of it back.'],
+    ['Workbooks stay whole', 'Pivot tables, Excel Tables, print setup and links stay in the file when you save.'],
   ] },
   { k: 'slide', h: 'Slides', items: [
-    ['Damaged decks', 'Broken packages, duplicate parts and odd part names are read correctly.'],
-    ['Old pictures', 'EMF and WMF pictures show the picture that they hold.'],
-    ['Saves that open anywhere', 'A save adds the package lists that were missing, so other programs open the file.'],
+    ['Old .ppt files', 'They open with their masters, layouts and effects.'],
+    ['Pictures and shapes', 'Custom shapes, cropped pictures and transparency show correctly, and animated GIFs play in the show.'],
+    ['Pen in the slide show', 'On a phone, every pen colour, Undo and Clear are in reach.'],
   ] },
-  { k: 'pdf', h: 'PDF and pictures', items: [
-    ['Repaired for the viewer', 'A damaged PDF that Android’s viewer refuses is repaired, then shown.'],
-    ['No lost pages', 'Every PDF tool checks the file that it writes, and does not save one that lost pages.'],
-    ['More picture types', 'GIF, BMP and AVIF open. Photos turn the right way from their EXIF data.'],
+  { k: 'pdf', h: 'PDF and scans', items: [
+    ['Names in forms', 'A form field shows its name from the file, not a code such as f1_01[0].'],
+    ['Select the text of a page', 'The text opens in a panel where you can select any part, also with TalkBack.'],
+    ['Exact redaction and crop', 'Find and redact covers the whole word in bold and slanted fonts, and the crop view of the scanner shows the exact point.'],
   ] },
 ] as const;
 ---
 <section id="new" class="section" aria-labelledby="new-title">
   <div class="container">
     <div class="section-head">
-      <h2 id="new-title" class="h-section rule">New in <span class="mark">2.4</span></h2>
-      <p class="lede">Voffice 2.4 was tested with damaged, cut-short, very large and unusual files of every kind. They now open with what can be read, and none of them stops the app.</p>
+      <h2 id="new-title" class="h-section rule">New in <span class="mark">2.5</span></h2>
+      <p class="lede">Voffice 2.5 compares documents, opens files with a password, and keeps more of each file when you save. In 2.5.2, dark mode is clear on white pages, and the keyboard does not cover the text that you type.</p>
     </div>
 
     <div class="lead">
-      <figure class="demo" aria-label="Drawing of a damaged Word file open in Voffice: a message at the top of the page says the file is damaged and the original stays as it is, and the text stops where the file was cut">
-        <div class="page torn" aria-hidden="true">
-          <p class="notice"><span class="ic">!</span>This file is damaged. Voffice shows the parts that it could read. Save makes a new copy, so the original file stays as it is.</p>
+      <figure class="demo" aria-label="Drawing of two versions of a Word file compared in Voffice: a message says 3 added, 2 removed, in 2 paragraphs, and the page shows removed words struck through and added words underlined">
+        <div class="page" aria-hidden="true">
+          <p class="notice">3 added, 2 removed, in 2 paragraphs</p>
           <p class="t">Quarterly report</p>
-          <p>Sales grew in every region this quarter. The north region grew the most, with new stores in three cities.</p>
-          <p>Costs stayed close to the plan. The team will review the prices for the next quarter and send the new list by the end of</p>
+          <p>Sales grew in every region this quarter. The north region grew the most, with new stores in <del>three</del> <ins>four</ins> cities.</p>
+          <p>Costs stayed close to the plan. The team will review the prices <ins>in January</ins> and send the new list before the end of the <del>quarter</del> <ins>month</ins>.</p>
         </div>
       </figure>
       <div class="lead-copy">
-        <h3 class="h-sub">Damaged files open</h3>
-        <p>A file that is damaged or cut short opens with the text up to the damage, and Voffice tells you so. Save makes a new copy, so the original file is never saved over.</p>
-        <p>A file with a password asks for it. A file type that Voffice cannot open gets a plain message and an Open in another app button.</p>
+        <h3 class="h-sub">Compare two versions</h3>
+        <p>Choose an earlier version of a document, and Voffice marks the differences as tracked changes. The result is a new .docx file, so your two files stay as they are.</p>
+        <p>Comments are threads now: reply to a comment, mark it as resolved, and open it again if you need to.</p>
         <p class="muted">Drawing of the feature, with the message as the app shows it.</p>
       </div>
     </div>
@@ -81,14 +81,8 @@ const groups = [
     border-radius: 6px; background: #1a1917; color: #f7f5f0; font: 400 12.5px/1.5 var(--mono);
   }
   .notice + p { margin-top: 0; }
-  .ic { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #c4421a; color: #fff; font-weight: 500; font-size: 12px; line-height: 1; }
-  /* The file stops where it was cut: the page ends in a torn edge */
-  .torn {
-    padding-bottom: clamp(32px, 5vw, 52px);
-    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
-    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
-  }
-
+  /* Tracked changes in the app's red: added words underlined, removed words struck through */
+  ins, del { color: #c5221f; }
   .groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; margin-top: clamp(56px, 8vw, 104px); }
   .group h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
   .group li { padding: 16px 0; border-bottom: 1px solid var(--hair); }
