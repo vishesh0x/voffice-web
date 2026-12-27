@@ -15,8 +15,8 @@ import { formats } from '../data';
         {formats.map((f) => (
           <tr class={`k-${f.k}`}>
             <th scope="row"><span class="dot" aria-hidden="true"></span>{f.family}</th>
-            <td data-l="Opens">{f.open.join('  ')}</td>
-            <td data-l="Saves">{f.save.join('  ')}</td>
+            <td data-l="Opens"><span>{f.open.map((e) => <><span class="ext">{e}</span>{'  '}</>)}</span></td>
+            <td data-l="Saves"><span>{f.save.map((e) => <><span class="ext">{e}</span>{'  '}</>)}</span></td>
           </tr>
         ))}
       </tbody>
@@ -32,6 +32,8 @@ import { formats } from '../data';
   tbody th { font-weight: 500; white-space: nowrap; width: 22%; }
   tbody th .dot { margin-right: 12px; }
   td { color: var(--ink-2); white-space: pre-wrap; word-spacing: 0.2em; }
+  /* A line can break before each type (a space before a full stop is not a break point in every browser) */
+  .ext { display: inline-block; white-space: nowrap; }
   tbody tr { transition: background-color 160ms ease; }
   @media (hover: hover) and (pointer: fine) { tbody tr:hover { background: color-mix(in oklab, var(--c) 5%, transparent); } }
   .foot { margin-top: 16px; font-size: 13px; max-width: 80ch; }
