@@ -1,10 +1,10 @@
 // Content shared by the page and its structured data, so the two never drift apart.
 
 export const formats = [
-  { family: 'Documents', k: 'doc', open: ['.docx', '.doc', '.odt', '.fodt', '.rtf', '.md', '.txt', '.epub'], save: ['.docx', '.odt', '.rtf', '.pdf', '.html', '.md', '.txt'] },
-  { family: 'Spreadsheets', k: 'sheet', open: ['.xlsx', '.xls', '.ods', '.fods', '.csv', '.tsv'], save: ['.xlsx', '.ods', '.csv', '.pdf'] },
-  { family: 'Presentations', k: 'slide', open: ['.pptx', '.ppt', '.pps', '.pot', '.odp', '.fodp'], save: ['.pptx', '.odp', '.pdf'] },
-  { family: 'PDF', k: 'pdf', open: ['.pdf'], save: ['.pdf', '.docx', '.xlsx', '.jpg', '.png', '.txt'] },
+  { family: 'Documents', k: 'doc', open: ['.docx', '.docm', '.doc', '.wps', '.odt', '.fodt', '.sxw', '.rtf', '.html', '.md', '.txt', '.epub'], save: ['.docx', '.docm', '.odt', '.rtf', '.pdf', '.html', '.epub', '.md', '.txt'] },
+  { family: 'Spreadsheets', k: 'sheet', open: ['.xlsx', '.xlsm', '.xlsb', '.xls', '.ods', '.fods', '.sxc', '.csv', '.tsv', '.slk', '.dif'], save: ['.xlsx', '.xlsm', '.ods', '.csv', '.tsv', '.pdf'] },
+  { family: 'Presentations', k: 'slide', open: ['.pptx', '.pptm', '.ppt', '.pps', '.pot', '.odp', '.fodp', '.sxi'], save: ['.pptx', '.pptm', '.odp', '.pdf', '.jpg', '.png', '.mp4'] },
+  { family: 'PDF', k: 'pdf', open: ['.pdf'], save: ['.pdf', '.docx', '.xlsx', '.pptx', '.epub', '.jpg', '.png', '.txt'] },
   { family: 'Images', k: 'img', open: ['.jpg', '.png', '.webp', '.heic', '.gif', '.bmp', '.avif'], save: ['.pdf'] },
 ] as const;
 
