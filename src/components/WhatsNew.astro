@@ -1,26 +1,26 @@
 ---
-// What changed in 2.5 (docs/RELEASE_NOTES_2.5.0.md, 2.5.1 and 2.5.2 in voffice-android).
+// What changed in 2.5 (docs/RELEASE_NOTES_2.5.0.md, 2.5.1 to 2.5.3 in voffice-android).
 // The lead is drawn as an HTML figure of a compared document, with the app's own message.
 const groups = [
   { k: 'doc', h: 'Documents', items: [
     ['Saves keep the whole file', 'Fields, content controls, charts and shapes stay in the file, also the parts that Voffice does not show.'],
-    ['Endnotes and headers', 'Endnotes next to footnotes, and different headers and footers on odd and even pages.'],
+    ['Grammar and thesaurus', 'Repair an English sentence with a tap, and find words by meaning. Both work offline.'],
     ['New page views', 'Web layout fills the window with the text. On a wide window, two pages show side by side.'],
   ] },
   { k: 'sheet', h: 'Sheets', items: [
     ['Dates, percents and money', '24/12/2026, 14:30, 5% and ₹1,200.50 become real values with their format.'],
     ['Formulas that follow', 'A new or deleted row or column also moves the formulas on other sheets, and undo takes all of it back.'],
-    ['Workbooks stay whole', 'Pivot tables, Excel Tables, print setup and links stay in the file when you save.'],
+    ['Find above the grid', 'The bar does not cover the match, and it has match case, whole words and previous.'],
   ] },
   { k: 'slide', h: 'Slides', items: [
-    ['Old .ppt files', 'They open with their masters, layouts and effects.'],
-    ['Pictures and shapes', 'Custom shapes, cropped pictures and transparency show correctly, and animated GIFs play in the show.'],
-    ['Pen in the slide show', 'On a phone, every pen colour, Undo and Clear are in reach.'],
+    ['Type on the slide', 'Tap a text and type there, with the look of the file. A format changes only the words that you select.'],
+    ['Layouts of your file', 'A new slide shows the layouts of your own presentation first, and its empty places fill with a tap.'],
+    ['Animations as in the file', 'Text comes by paragraph, word or letter, and shapes follow their time, direction and path.'],
   ] },
   { k: 'pdf', h: 'PDF and scans', items: [
     ['Names in forms', 'A form field shows its name from the file, not a code such as f1_01[0].'],
     ['Select the text of a page', 'The text opens in a panel where you can select any part, also with TalkBack.'],
-    ['Exact redaction and crop', 'Find and redact covers the whole word in bold and slanted fonts, and the crop view of the scanner shows the exact point.'],
+    ['Redaction keeps the rest', 'Covered words are removed from the file, and you can still select and search the other words of the page.'],
   ] },
 ] as const;
 ---
@@ -28,7 +28,7 @@ const groups = [
   <div class="container">
     <div class="section-head">
       <h2 id="new-title" class="h-section rule">New in <span class="mark">2.5</span></h2>
-      <p class="lede">Voffice 2.5 compares documents, opens files with a password, and keeps more of each file when you save. In 2.5.2, dark mode is clear on white pages, and the keyboard does not cover the text that you type.</p>
+      <p class="lede">Voffice 2.5 compares documents, opens files with a password, and keeps more of each file when you save. In 2.5.3, you type directly on a slide, animations follow the file, and grammar repairs come with a tap.</p>
     </div>
 
     <div class="lead">

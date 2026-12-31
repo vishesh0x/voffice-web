@@ -36,7 +36,7 @@ is served for unknown paths.
 - `src/components/`: one file per section; `src/data.ts` holds formats, PDF tools and FAQ copy
 - `src/assets/screens/`: app screens from the app's own screen tests (`-Pshots`), made with 2.5.2; Astro converts them to AVIF/WebP
   at several widths at build time
-- `src/components/WhatsNew.astro`: what is new in the latest release (2.5); a compared document is drawn in
+- `src/components/WhatsNew.astro`: what is new in the latest release (2.5, up to 2.5.3); a compared document is drawn in
   HTML, with the app's own wording
 - `src/pages/changelog.astro`: release notes, from `fastlane/metadata/android/en-US/changelogs` and
   `docs/RELEASE_NOTES_*.md` in voffice-android
